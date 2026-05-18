@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>AfterPay · Pitch · G40-E04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<script type="application/json" id="speaker-notes">
+[
+  "Hola a todos. Os presentamos AfterPay. Una sola línea: finanzas y productos en un solo lugar. En los próximos siete minutos vamos a contaros qué problema atacamos, cómo lo resolvemos, y haremos una demo breve del sistema funcionando.",
+
+  "Hoy gestionamos nuestro dinero y nuestras cosas de forma fragmentada. Las facturas llegan al email, los recibos al cajón, las garantías se pierden en PDFs, y las reparaciones... nadie las recuerda. Cuando llega el momento de reclamar una garantía o revender un producto, no hay forma rápida de saber qué tenemos, dónde está y en qué estado. Esto se traduce en dinero perdido y decisiones a ciegas.",
+
+  "AfterPay es una plataforma web que unifica dos cosas que hoy viven en sitios distintos: por un lado tus finanzas personales, ingresos, gastos y objetivos. Por otro, el ciclo de vida completo de los productos que compras. Una sola cuenta, una sola interfaz, una sola fuente de verdad.",
+
+  "El elemento diferenciador es lo que llamamos el pasaporte digital del producto. Cada cosa que compras tiene un identificador único que centraliza la factura, la garantía, los documentos, las reparaciones y las piezas sustituidas. Y aquí está lo importante: el pasaporte se puede transferir a otro usuario si vendes el producto, manteniendo el historial completo. Eso aumenta la confianza en la segunda mano y fomenta el consumo sostenible.",
+
+  "Estas son las seis funcionalidades clave que ya están construidas. Dashboard financiero con estadísticas e indicadores de ahorro. Pasaporte digital por producto. Garantías con estado en tiempo real y avisos cuando se acercan a expirar. Historial de reparaciones con piezas. Libros financieros compartidos para gastos familiares, con roles. Y objetivos de ahorro con seguimiento de progreso. No son maquetas: son recursos REST completos.",
+
+  "Por debajo: Laravel 12 sobre PHP 8.2, PostgreSQL, frontend con Bootstrap y Vite. Lo importante son los números: ciento sesenta y cuatro rutas, treinta y nueve tests pasando con ciento diez assertions, veintiún controladores, y servicios transaccionales con bloqueo de filas para las operaciones críticas como la transferencia de pasaportes. Es una aplicación seria, no un prototipo.",
+
+  "Pasamos a la demo. Dos minutos. Voy a enseñar cinco pantallas: el dashboard, un producto con su pasaporte, una garantía, una reparación, y por último una transferencia. Si me sigues en pantalla verás cómo todo está conectado.",
+
+  "Lo que conseguimos para el usuario: visibilidad real de su economía, cero papeleo perdido, decisiones informadas sobre qué reparar y qué reemplazar, y un activo transferible cuando decide vender. Para el ecosistema: trazabilidad y consumo más sostenible.",
+
+  "AfterPay. Después de pagar empieza lo importante. Tres meses, treinta y nueve tests verdes, una plataforma que ya funciona. Gracias."
+]
+</script>
+<style>
+  :root {
+    --ink: #0E1612;
+    --ink-2: #1A2520;
+    --ink-3: #2A3631;
+    --cream: #F4F1E9;
+    --cream-2: #EAE6DA;
+    --paper: #FBFAF6;
+    --accent: #1D9E75;
+    --accent-soft: #C8E8DA;
+    --accent-deep: #0F6E56;
+    --warn: #D9893B;
+    --danger: #C8503F;
+    --muted-ink: #6C7771;
+    --muted-cream: #8A8474;
+    --hairline: rgba(14, 22, 18, 0.10);
+    --hairline-strong: rgba(14, 22, 18, 0.22);
+    --hairline-cream: rgba(244, 241, 233, 0.14);
+    --hairline-cream-strong: rgba(244, 241, 233, 0.28);
+  }
+
+  deck-stage {
+    --slide-bg: var(--cream);
+    --slide-fg: var(--ink);
+    font-family: "Inter Tight", system-ui, sans-serif;
+  }
+
+  section {
+    font-family: "Inter Tight", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    font-feature-settings: "ss01", "cv11";
+    /* Cross-fade + subtle lift between slides. The shadow DOM toggles
+       opacity via [data-deck-active]; we layer a transform on top. */
+    transition: opacity 520ms cubic-bezier(.22,.61,.36,1), transform 720ms cubic-bezier(.22,.61,.36,1), filter 520ms ease;
+    transform: translateY(14px) scale(0.992);
+    filter: blur(2px);
+  }
+  section[data-deck-active] {
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  /* Stagger the body content for a soft entrance once the slide is active. */
+  section .body,
+  section .close-bottom,
+  section .frame-header,
+  section .frame-footer {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 520ms ease 80ms, transform 620ms cubic-bezier(.22,.61,.36,1) 80ms;
+  }
+  section[data-deck-active] .body,
+  section[data-deck-active] .close-bottom { opacity: 1; transform: none; transition-delay: 180ms; }
+  section[data-deck-active] .frame-header { opacity: 1; transform: none; transition-delay: 60ms; }
+  section[data-deck-active] .frame-footer { opacity: 1; transform: none; transition-delay: 280ms; }
+  @media (prefers-reduced-motion: reduce) {
+    section, section .body, section .close-bottom, section .frame-header, section .frame-footer {
+      transition: opacity 200ms linear !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+
+  /* Frame / chrome on every slide */
+  .frame {
+    position: absolute;
+    inset: 56px 80px;
+    display: flex;
+    flex-direction: column;
+  }
+  .frame-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+  .frame-header .logo {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--ink);
+  }
+  .frame-header .logo-mark {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent);
+    display: grid; place-items: center;
+    color: var(--cream);
+    font-family: "Inter Tight"; font-weight: 700; font-size: 16px;
+  }
+  .frame-header .meta { display: flex; gap: 32px; }
+  .frame-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+
+  /* Dark variant */
+  section.dark {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  section.dark .frame-header,
+  section.dark .frame-footer { color: var(--muted-cream); }
+  section.dark .frame-header .logo { color: var(--cream); }
+
+  /* Typography */
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+  section.dark .eyebrow { color: var(--accent); }
+  h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
+  .display { font-size: 156px; line-height: 0.92; font-weight: 500; letter-spacing: -0.045em; }
+  .h1 { font-size: 108px; line-height: 0.96; letter-spacing: -0.035em; }
+  .h2 { font-size: 76px;  line-height: 1.02; letter-spacing: -0.03em; font-weight: 500; }
+  .h3 { font-size: 44px;  line-height: 1.1;  letter-spacing: -0.02em; font-weight: 500; }
+  .lead { font-size: 32px; line-height: 1.35; font-weight: 400; color: var(--muted-ink); max-width: 22ch; }
+  section.dark .lead { color: rgba(244,241,233,0.72); }
+  .serif-it { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
+
+  /* Slide body */
+  .body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 32px 0 24px;
+  }
+
+  /* ────────── slide 1: cover ────────── */
+  .cover-wrap {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+    gap: 80px;
+  }
+  .cover-wordmark {
+    font-size: 240px;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+  }
+  .cover-wordmark .after { color: var(--cream); }
+  .cover-wordmark .pay { color: var(--accent); }
+  .cover-tag {
+    font-size: 36px; line-height: 1.2;
+    color: rgba(244,241,233,0.78);
+    font-weight: 400;
+    max-width: 18ch;
+    margin-top: 28px;
+  }
+  .cover-right {
+    display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px;
+  }
+  .cover-card {
+    border: 1px solid var(--hairline-cream);
+    border-radius: 14px;
+    padding: 22px 26px;
+    background: rgba(244,241,233,0.04);
+    backdrop-filter: blur(2px);
+  }
+  .cover-card .label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted-cream); margin-bottom: 8px;
+  }
+  .cover-card .val { font-size: 22px; color: var(--cream); font-weight: 500; }
+
+  /* ────────── slide 2: problem ────────── */
+  .problem-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .problem-stack {
+    position: relative;
+    height: 620px;
+  }
+  .doc {
+    position: absolute;
+    background: var(--paper);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: 0 24px 60px rgba(14,22,18,0.10), 0 4px 12px rgba(14,22,18,0.06);
+    border-radius: 8px;
+    padding: 24px 26px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .doc .doc-tag {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-ink);
+    margin-bottom: 14px;
+  }
+  .doc .doc-title { font-family: "Inter Tight"; font-size: 24px; font-weight: 500; margin-bottom: 16px; letter-spacing: -0.015em; }
+  .doc .doc-rows { display: flex; flex-direction: column; gap: 8px; }
+  .doc .doc-rows span { color: var(--muted-ink); }
+  .doc .doc-stamp {
+    position: absolute; bottom: 18px; right: 22px;
+    color: var(--danger); font-family: "Inter Tight"; font-weight: 600;
+    font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1.5px solid var(--danger); padding: 4px 10px; border-radius: 4px;
+    transform: rotate(-8deg);
+  }
+  .annotation {
+    position: absolute;
+    font-family: "Instrument Serif", serif; font-style: italic;
+    font-size: 28px; color: var(--ink);
+    max-width: 240px; line-height: 1.2;
+  }
+  .annotation::before {
+    content: "↘";
+    display: block; font-family: "Inter Tight"; font-style: normal;
+    color: var(--accent-deep); font-size: 24px; margin-bottom: 8px;
+  }
+
+  /* ────────── slide 3: what is afterpay ────────── */
+  .whatis {
+    width: 100%;
+    display: flex; flex-direction: column; gap: 80px; align-items: center;
+    text-align: center;
+  }
+  .whatis-sentence {
+    font-size: 84px; line-height: 1.05; font-weight: 400;
+    max-width: 24ch; letter-spacing: -0.025em;
+    color: var(--cream);
+  }
+  .whatis-sentence b { color: var(--accent); font-weight: 600; }
+  .whatis-sentence .small { font-size: 0.62em; color: rgba(244,241,233,0.6); display: block; margin-top: 22px; letter-spacing: -0.015em; }
+  .pillars { display: flex; gap: 80px; }
+  .pillar {
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    padding: 28px 56px;
+  }
+  .pillar-num {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--accent);
+    font-size: 12px; letter-spacing: 0.16em;
+  }
+  .pillar-icon {
+    width: 84px; height: 84px;
+    border-radius: 18px;
+    border: 1px solid var(--hairline-cream-strong);
+    display: grid; place-items: center;
+    color: var(--cream);
+  }
+  .pillar-label {
+    font-size: 30px; color: var(--cream); font-weight: 500; letter-spacing: -0.01em;
+  }
+  .pillar-sub {
+    font-size: 16px; color: rgba(244,241,233,0.55); text-align: center; max-width: 22ch;
+    line-height: 1.4;
+  }
+
+  /* ────────── slide 4: pasaporte ────────── */
+  .value-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .passport {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(14,22,18,0.22), 0 12px 24px rgba(14,22,18,0.1);
+    border: 1px solid rgba(244,241,233,0.06);
+  }
+  .passport-top {
+    padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px dashed rgba(244,241,233,0.18);
+  }
+  .passport-top .pp-eyebrow {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .passport-top .pp-id {
+    font-family: "JetBrains Mono", monospace; font-size: 13px;
+    color: rgba(244,241,233,0.6);
+  }
+  .passport-top .pp-status {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(29,158,117,0.16);
+    color: #4FCBA0;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+  }
+  .passport-top .pp-status::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: #4FCBA0; }
+  .passport-body { padding: 28px 32px; }
+  .passport-body .pp-title { font-size: 36px; font-weight: 500; letter-spacing: -0.015em; }
+  .passport-body .pp-sub { font-size: 15px; color: rgba(244,241,233,0.55); margin-top: 4px; }
+  .passport-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 22px 28px; margin-top: 28px;
+  }
+  .pp-field .lab {
+    font-family: "JetBrains Mono", monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(244,241,233,0.45); margin-bottom: 6px;
+  }
+  .pp-field .val { font-size: 17px; color: var(--cream); font-weight: 500; }
+  .passport-timeline {
+    border-top: 1px dashed rgba(244,241,233,0.18);
+    padding: 24px 32px 28px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .pp-tl-title {
+    font-family: "JetBrains Mono", monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(244,241,233,0.45);
+  }
+  .pp-event { display: flex; gap: 16px; align-items: center; font-size: 15px; }
+  .pp-event .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }
+  .pp-event .when { font-family: "JetBrains Mono", monospace; color: rgba(244,241,233,0.5); width: 90px; font-size: 13px; }
+  .pp-event .what { flex: 1; }
+  .pp-event.muted .dot { background: rgba(244,241,233,0.3); }
+
+  /* slide 4 copy side */
+  .value-copy h2 { margin-bottom: 28px; }
+  .value-props { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .vp {
+    display: flex; gap: 18px; align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .vp:last-child { border-bottom: 1px solid var(--hairline); }
+  .vp .num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px; color: var(--accent-deep); letter-spacing: 0.06em;
+    min-width: 36px;
+  }
+  .vp .txt { font-size: 22px; line-height: 1.3; color: var(--ink); }
+  .vp .txt b { font-weight: 600; }
+
+  /* ────────── slide 5: features ────────── */
+  .feat-head { width: 100%; margin-bottom: 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .feat-head > :first-child { flex: 1 1 auto; min-width: 0; }
+  .feat-head > :last-child { flex: 0 0 auto; }
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+  }
+  .feat {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 28px 28px 30px;
+    display: flex; flex-direction: column;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+  }
+  .feat .feat-num {
+    font-family: "JetBrains Mono", monospace; font-size: 15px;
+    letter-spacing: 0.14em; color: var(--muted-ink);
+    margin-bottom: 24px;
+  }
+  .feat .feat-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px; background: var(--accent-soft);
+    color: var(--accent-deep);
+    display: grid; place-items: center;
+    margin-bottom: 24px;
+  }
+  .feat h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.015em; margin-bottom: 10px; }
+  .feat p { font-size: 17px; color: var(--muted-ink); line-height: 1.45; margin: 0; }
+  .feat.dark {
+    background: var(--ink); color: var(--cream); border-color: transparent;
+  }
+  .feat.dark p { color: rgba(244,241,233,0.65); }
+  .feat.dark .feat-num { color: rgba(244,241,233,0.45); }
+  .feat.dark .feat-icon { background: rgba(29,158,117,0.18); color: var(--accent); }
+
+  /* slide 6: tech */
+  .tech-wrap { width: 100%; display: flex; flex-direction: column; gap: 100px; }
+  .tech-row {
+    display: flex; gap: 0; align-items: stretch;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .tech-item {
+    flex: 1;
+    padding: 32px 28px;
+    border-right: 1px solid var(--hairline);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tech-item:last-child { border-right: none; }
+  .tech-item .ti-tag {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+  .tech-item .ti-name { font-size: 26px; font-weight: 500; letter-spacing: -0.015em; }
+  .tech-item .ti-detail { font-size: 14px; color: var(--muted-ink); }
+  .tech-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .tech-stat .ts-num {
+    font-size: 96px; font-weight: 500; letter-spacing: -0.04em; line-height: 1;
+    color: var(--ink);
+  }
+  .tech-stat .ts-num .unit { font-size: 36px; color: var(--accent-deep); margin-left: 4px; font-weight: 400; }
+  .tech-stat .ts-label { font-size: 16px; color: var(--muted-ink); margin-top: 12px; line-height: 1.35; max-width: 22ch; }
+
+  /* slide 7: demo plan */
+  .demo-head { display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin-bottom: 56px; gap: 40px; }
+  .demo-head > :first-child { flex: 1 1 auto; min-width: 0; }
+  .demo-head > :last-child { flex: 0 0 auto; }
+  .demo-total {
+    font-family: "JetBrains Mono", monospace; font-size: 16px;
+    color: var(--accent); letter-spacing: 0.08em;
+  }
+  .demo-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    width: 100%;
+    position: relative;
+  }
+  .demo-step {
+    padding: 28px 24px;
+    border-left: 1px solid rgba(244,241,233,0.16);
+    display: flex; flex-direction: column; gap: 14px;
+    position: relative;
+  }
+  .demo-step:last-child { border-right: 1px solid rgba(244,241,233,0.16); }
+  .demo-step .ds-num {
+    font-family: "JetBrains Mono", monospace; font-size: 16px;
+    color: var(--accent); letter-spacing: 0.12em;
+  }
+  .demo-step .ds-time {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px; color: rgba(244,241,233,0.55); letter-spacing: 0.08em;
+    margin-top: -8px;
+  }
+  .demo-step .ds-screen {
+    font-size: 24px; font-weight: 500; letter-spacing: -0.01em;
+    color: var(--cream);
+    margin-top: 4px;
+  }
+  .demo-step .ds-say {
+    font-size: 15px; color: rgba(244,241,233,0.65); line-height: 1.45;
+    font-family: "Inter Tight";
+    border-top: 1px solid rgba(244,241,233,0.12);
+    padding-top: 14px; margin-top: 8px;
+  }
+  .demo-step .ds-screen-mini {
+    margin-top: 14px;
+    height: 140px;
+    border-radius: 8px;
+    border: 1px solid rgba(244,241,233,0.14);
+    background: rgba(244,241,233,0.04);
+    overflow: hidden;
+    position: relative;
+  }
+  .demo-step .ds-screen-mini svg { width: 100%; height: 100%; display: block; }
+
+  /* slide 8: impact */
+  .impact-grid {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px;
+    width: 100%; align-items: stretch;
+  }
+  .impact-list {
+    display: flex; flex-direction: column;
+    border-top: 1px solid var(--hairline);
+  }
+  .impact-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--hairline);
+    display: grid; grid-template-columns: 80px 1fr; gap: 24px; align-items: baseline;
+  }
+  .impact-item .ii-tag {
+    font-family: "JetBrains Mono", monospace; font-size: 14px;
+    letter-spacing: 0.12em; color: var(--muted-ink);
+  }
+  .impact-item .ii-text { font-size: 28px; line-height: 1.25; letter-spacing: -0.012em; }
+  .impact-item .ii-text b { color: var(--accent-deep); font-weight: 600; }
+  .impact-side {
+    background: var(--ink); color: var(--cream); border-radius: 18px;
+    padding: 44px 40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .impact-side .is-eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12px;
+    letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; }
+  .impact-side .is-quote {
+    font-family: "Instrument Serif", serif; font-size: 38px; line-height: 1.2; font-style: italic;
+    margin-top: 32px; color: var(--cream);
+  }
+  .impact-side .is-quote::before { content: "“"; color: var(--accent); }
+  .impact-side .is-quote::after { content: "”"; color: var(--accent); }
+  .impact-side .is-footer {
+    display: flex; justify-content: space-between; align-items: end;
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    color: rgba(244,241,233,0.45); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* slide 9: close */
+  .close-wrap {
+    width: 100%; display: grid; grid-template-columns: 1fr; gap: 60px;
+    align-items: center; text-align: left;
+  }
+  .close-headline {
+    font-size: 168px; line-height: 0.92; letter-spacing: -0.05em; font-weight: 500;
+    color: var(--cream); max-width: 16ch;
+  }
+  .close-headline .accent { color: var(--accent); }
+  .close-headline .it { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
+  .close-bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1px solid rgba(244,241,233,0.16);
+    padding-top: 28px;
+  }
+  .close-tag { font-size: 22px; color: rgba(244,241,233,0.65); max-width: 32ch; line-height: 1.35; }
+  .close-cred {
+    display: flex; flex-direction: column; gap: 4px;
+    text-align: right;
+    font-family: "JetBrains Mono", monospace; font-size: 13px;
+    color: rgba(244,241,233,0.5); letter-spacing: 0.08em;
+  }
+  .close-cred b { color: var(--cream); font-weight: 500; }
+
+  /* utility */
+  .row { display: flex; align-items: center; gap: 16px; }
+  .col { display: flex; flex-direction: column; }
+  .vline { width: 1px; height: 100%; background: var(--hairline); }
+  .accent { color: var(--accent-deep); }
+  section.dark .accent { color: var(--accent); }
+  .underline-accent {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 92%;
+    background-size: 100% 8px;
+    padding: 0 4px;
+  }
+</style>
+</head>
+<body>
+<deck-stage no-rail>
+
+<!-- ═══════════════════════════════════════════════════════════ 1 — COVER -->
+<section class="dark" data-screen-label="01 Portada">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>Pitch · 7 min</span><span>Mayo 2026</span></div>
+    </div>
+
+    <div class="body">
+      <div class="cover-wrap">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 28px;">— DSS · Entrega 04 · Grupo 40</div>
+          <div class="cover-wordmark">
+            <div class="after">After<span class="pay">Pay</span></div>
+          </div>
+          <div class="cover-tag">Tus finanzas y tus productos.<br>En un solo lugar, <span class="serif-it" style="color: var(--accent);">para siempre.</span></div>
+        </div>
+        <div class="cover-right">
+          <div class="cover-card">
+            <div class="label">Qué resolvemos</div>
+            <div class="val">El caos entre lo que compras<br>y cómo lo gestionas.</div>
+          </div>
+          <div class="cover-card">
+            <div class="label">El diferencial</div>
+            <div class="val">Pasaporte digital del producto.<br>Trazable. Transferible.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-footer">
+      <span>01 / 09 · Portada</span>
+      <span>G40 — E04</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ 2 — PROBLEM -->
+<section data-screen-label="02 Problema">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>02 · Problema</span></div>
+    </div>
+
+    <div class="body">
+      <div class="problem-grid">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 28px;">— El problema</div>
+          <h1 class="h1">Tu dinero está<br>en <span class="underline-accent">todas partes</span>.<br>Tu control,<br>en <span class="serif-it" style="color: var(--accent-deep);">ninguna</span>.</h1>
+          <p class="lead" style="margin-top: 36px; max-width: 26ch;">Facturas en el email. Garantías en PDFs olvidados. Recibos en cajones. Reparaciones que nadie recuerda.</p>
+        </div>
+
+        <div class="problem-stack">
+          <div class="doc" style="top: 0; left: 40px; width: 320px; transform: rotate(-6deg);">
+            <div class="doc-tag">Email · 04/03</div>
+            <div class="doc-title">Factura MediaMarkt</div>
+            <div class="doc-rows">
+              <span>MacBook Pro 14"</span>
+              <span>2.199,00 €</span>
+            </div>
+          </div>
+          <div class="doc" style="top: 80px; left: 280px; width: 340px; transform: rotate(4deg);">
+            <div class="doc-tag">PDF · Drive</div>
+            <div class="doc-title">Garantía oficial</div>
+            <div class="doc-rows">
+              <span>Vigencia: 24 meses</span>
+              <span>¿Cuándo expira?</span>
+            </div>
+            <div class="doc-stamp">¿?</div>
+          </div>
+          <div class="doc" style="top: 220px; left: 60px; width: 300px; transform: rotate(3deg);">
+            <div class="doc-tag">Whatsapp · Tienda</div>
+            <div class="doc-title">Reparación pantalla</div>
+            <div class="doc-rows">
+              <span>140,00 € · Mar 2025</span>
+              <span>Pieza: panel LCD</span>
+            </div>
+          </div>
+          <div class="doc" style="top: 300px; left: 320px; width: 320px; transform: rotate(-3deg);">
+            <div class="doc-tag">Excel</div>
+            <div class="doc-title">Gastos marzo.xlsx</div>
+            <div class="doc-rows">
+              <span>Última edición: hace 4 meses</span>
+              <span style="color: var(--danger);">Desactualizado</span>
+            </div>
+          </div>
+          <div class="doc" style="top: 440px; left: 100px; width: 280px; transform: rotate(-2deg);">
+            <div class="doc-tag">Papel</div>
+            <div class="doc-title">Ticket impreso</div>
+            <div class="doc-rows">
+              <span>Tinta borrada</span>
+              <span style="color: var(--danger);">Ilegible</span>
+            </div>
+          </div>
+
+          <div class="annotation" style="top: 360px; right: -40px;">¿En qué estado<br>está mi garantía?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-footer">
+      <span>02 / 09</span>
+      <span>5 fuentes · 0 fuentes de verdad</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ 3 — WHAT IS -->
+<section class="dark" data-screen-label="03 Qué es AfterPay">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>03 · La solución</span></div>
+    </div>
+
+    <div class="body">
+      <div class="whatis">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 36px;">— Qué es AfterPay</div>
+          <div class="whatis-sentence">
+            Una plataforma que <b>unifica</b><br>tu economía personal y el<br>ciclo de vida de tus productos.
+            <span class="small serif-it">Una cuenta. Dos mundos. Una sola verdad.</span>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div class="pillar-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 6h18v12H3z"/>
+                <path d="M3 10h18"/>
+                <path d="M7 15h4"/>
+              </svg>
+            </div>
+            <div class="pillar-label">Finanzas</div>
+            <div class="pillar-sub">Ingresos, gastos, facturas, objetivos de ahorro y gastos recurrentes.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div class="pillar-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 7l9-4 9 4-9 4z"/>
+                <path d="M3 7v10l9 4 9-4V7"/>
+                <path d="M12 11v10"/>
+              </svg>
+            </div>
+            <div class="pillar-label">Productos</div>
+            <div class="pillar-sub">Pasaporte digital, garantías, reparaciones y documentos asociados.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-footer">
+      <span>03 / 09</span>
+      <span>Una sola fuente de verdad</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ 4 — VALUE -->
+<section data-screen-label="04 Pasaporte digital">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>04 · Propuesta de valor</span></div>
+    </div>
+
+    <div class="body">
+      <div class="value-grid">
+        <div class="passport">
+          <div class="passport-top">
+            <div>
+              <div class="pp-eyebrow">— Pasaporte Digital</div>
+              <div class="pp-id">PD-2024-A7F3-9C12</div>
+            </div>
+            <div class="pp-status">Garantía activa</div>
+          </div>
+          <div class="passport-body">
+            <div class="pp-title">MacBook Pro 14"</div>
+            <div class="pp-sub">M3 · 16GB · 512GB · Space Black</div>
+            <div class="passport-grid">
+              <div class="pp-field">
+                <div class="lab">Propietario</div>
+                <div class="val">Ana García</div>
+              </div>
+              <div class="pp-field">
+                <div class="lab">Comprado</div>
+                <div class="val">04 mar 2024</div>
+              </div>
+              <div class="pp-field">
+                <div class="lab">Garantía hasta</div>
+                <div class="val">04 mar 2026 <span style="color: var(--accent); font-size: 13px;">· 9 meses</span></div>
+              </div>
+              <div class="pp-field">
+                <div class="lab">Precio original</div>
+                <div class="val">2.199,00 €</div>
+              </div>
+            </div>
+          </div>
+          <div class="passport-timeline">
+            <div class="pp-tl-title">Historial</div>
+            <div class="pp-event"><div class="dot"></div><div class="when">14 mar 25</div><div class="what">Reparación · panel LCD · 140 €</div></div>
+            <div class="pp-event muted"><div class="dot"></div><div class="when">22 jul 24</div><div class="what">Documento adjunto · factura</div></div>
+            <div class="pp-event muted"><div class="dot"></div><div class="when">04 mar 24</div><div class="what">Compra · MediaMarkt · 2.199 €</div></div>
+          </div>
+        </div>
+
+        <div class="value-copy">
+          <div class="eyebrow" style="margin-bottom: 28px;">— El diferencial</div>
+          <h2 class="h2">Un <span class="accent">pasaporte</span><br>para cada cosa<br>que posees.</h2>
+          <div class="value-props">
+            <div class="vp">
+              <div class="num">01</div>
+              <div class="txt"><b>Único</b> e inmutable por producto.</div>
+            </div>
+            <div class="vp">
+              <div class="num">02</div>
+              <div class="txt"><b>Centraliza</b> factura, garantía, documentos y reparaciones.</div>
+            </div>
+            <div class="vp">
+              <div class="num">03</div>
+              <div class="txt"><b>Transferible</b> al revender, conservando el historial completo.</div>
+            </div>
+            <div class="vp">
+              <div class="num">04</div>
+              <div class="txt"><b>Imprimible</b> y validable para la segunda mano.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-footer">
+      <span>04 / 09 · Pasaporte digital</span>
+      <span>RF-05 · RF-21</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ 5 — FEATURES -->
+<section data-screen-label="05 Funcionalidades">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>05 · Funcionalidades clave</span></div>
+    </div>
+
+    <div class="body" style="flex-direction: column; align-items: stretch; justify-content: flex-start; padding-top: 0; padding-bottom: 16px;">
+      <div class="feat-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 20px;">— Lo que ya está construido</div>
+          <h2 class="h2">Seis recursos.<br>Una sola cuenta.</h2>
+        </div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted-ink); letter-spacing: 0.08em; text-align: right;">
+          21 controladores · 39 tests · 164 rutas
+        </div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat dark">
+          <div class="feat-num">01</div>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l4-4 4 4 6-6 4 4"/><path d="M3 20h18"/></svg>
+          </div>
+          <h3>Dashboard financiero</h3>
+          <p>Ingresos, gastos y balance del mes. Tendencias y ahorro acumulado al instante.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-num">02</div>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>
+          </div>
+          <h3>Pasaporte digital</h3>
+          <p>Una identidad por producto: factura, propietario, historial. Transferible al vender.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-num">03</div>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4-1 8a9 9 0 0 1-16 0L3 6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Garantías inteligentes</h3>
+          <p>Estado en tiempo real. Aviso automático cuando se acerca el final de cobertura.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-num">04</div>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7l3 3-9 9H5v-3z"/><path d="M13 4l3 3"/><path d="M3 21h8"/></svg>
+          </div>
+          <h3>Reparaciones &amp; piezas</h3>
+          <p>Historial técnico con coste, fecha, pieza sustituida y documento adjunto.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-num">05</div>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c1-3 3-5 6-5s5 2 6 5"/><path d="M14 19c1-2 2-3 3-3s2 1 3 3"/></svg>
+          </div>
+          <h3>Libros compartidos</h3>
+          <p>Cuentas familiares con roles OWNER, ADMIN, EDITOR y VIEWER. Participación por gasto.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-num">06</div>
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+          </div>
+          <h3>Objetivos de ahorro</h3>
+          <p>Define metas. Registra aportes. Mide el progreso. Gastos recurrentes como compromisos futuros.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-footer">
+      <span>05 / 09</span>
+      <span>RF-04 a RF-21 implementados</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ 6 — TECH -->
+<section data-screen-label="06 Arquitectura">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>06 · Arquitectura</span></div>
+    </div>
+
+    <div class="body">
+      <div class="tech-wrap">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 24px;">— Stack &amp; madurez técnica</div>
+          <h2 class="h2">Construido para durar,<br>no para una demo.</h2>
+        </div>
+
+        <div class="tech-row">
+          <div class="tech-item">
+            <div class="ti-tag">Backend</div>
+            <div class="ti-name">Laravel 12</div>
+            <div class="ti-detail">PHP 8.2 · Eloquent ORM</div>
+          </div>
+          <div class="tech-item">
+            <div class="ti-tag">Base de datos</div>
+            <div class="ti-name">PostgreSQL</div>
+            <div class="ti-detail">Neon · SQLite en tests</div>
+          </div>
+          <div class="tech-item">
+            <div class="ti-tag">Frontend</div>
+            <div class="ti-name">Blade + Bootstrap</div>
+            <div class="ti-detail">Vite · Responsive</div>
+          </div>
+          <div class="tech-item">
+            <div class="ti-tag">Patrones</div>
+            <div class="ti-name">Service Layer</div>
+            <div class="ti-detail">DB::transaction · lockForUpdate</div>
+          </div>
+          <div class="tech-item">
+            <div class="ti-tag">Calidad</div>
+            <div class="ti-name">PHPUnit 11</div>
+            <div class="ti-detail">Feature &amp; unit tests</div>
+          </div>
+        </div>
+
+        <div class="tech-stats">
+          <div class="tech-stat">
+            <div class="ts-num">39<span class="unit">tests ✓</span></div>
+            <div class="ts-label">110 assertions verdes en CI.</div>
+          </div>
+          <div class="tech-stat">
+            <div class="ts-num">164<span class="unit">rutas</span></div>
+            <div class="ts-label">REST completo por recurso.</div>
+          </div>
+          <div class="tech-stat">
+            <div class="ts-num">21<span class="unit">ctrls</span></div>
+            <div class="ts-label">Controladores con ownership.</div>
+          </div>
+          <div class="tech-stat">
+            <div class="ts-num">4<span class="unit">roles</span></div>
+            <div class="ts-label">OWNER · ADMIN · EDITOR · VIEWER por contexto.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-footer">
+      <span>06 / 09</span>
+      <span>RNF-01 · RNF-02 · RNF-05</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ 7 — DEMO PLAN -->
+<section class="dark" data-screen-label="07 Demo">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>07 · Demo en vivo</span></div>
+    </div>
+
+    <div class="body" style="flex-direction: column; align-items: stretch; justify-content: flex-start; padding-top: 8px;">
+      <div class="demo-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 16px;">— Recorrido por la plataforma</div>
+          <h2 class="h2" style="color: var(--cream);">Cinco pantallas.<br>Dos minutos.</h2>
+        </div>
+        <div class="demo-total">⏱ 120 s · localhost:8000</div>
+      </div>
+
+      <div class="demo-flow">
+        <div class="demo-step">
+          <div class="ds-num">01</div>
+          <div class="ds-time">~ 15s</div>
+          <div class="ds-screen">Dashboard</div>
+          <div class="ds-screen-mini">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+              <rect x="8" y="10" width="40" height="22" rx="3" fill="rgba(29,158,117,0.3)"/>
+              <rect x="52" y="10" width="40" height="22" rx="3" fill="rgba(200,80,63,0.25)"/>
+              <rect x="96" y="10" width="40" height="22" rx="3" fill="rgba(244,241,233,0.18)"/>
+              <rect x="140" y="10" width="40" height="22" rx="3" fill="rgba(244,241,233,0.18)"/>
+              <polyline points="8,72 30,60 52,66 74,48 96,52 118,38 140,42 162,30 184,34" stroke="#1D9E75" stroke-width="2" fill="none"/>
+              <line x1="8" y1="86" x2="184" y2="86" stroke="rgba(244,241,233,0.15)"/>
+            </svg>
+          </div>
+          <div class="ds-say">Saldo del mes, ingresos vs gastos, tendencia. <em>"Esta es la primera pantalla que ve el usuario."</em></div>
+        </div>
+
+        <div class="demo-step">
+          <div class="ds-num">02</div>
+          <div class="ds-time">~ 25s</div>
+          <div class="ds-screen">Producto + Pasaporte</div>
+          <div class="ds-screen-mini">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+              <rect x="12" y="14" width="80" height="72" rx="4" fill="rgba(244,241,233,0.08)" stroke="rgba(244,241,233,0.2)"/>
+              <rect x="20" y="22" width="40" height="6" rx="1" fill="rgba(244,241,233,0.4)"/>
+              <rect x="20" y="34" width="60" height="4" rx="1" fill="rgba(244,241,233,0.2)"/>
+              <rect x="100" y="14" width="88" height="32" rx="4" fill="rgba(29,158,117,0.18)" stroke="#1D9E75"/>
+              <text x="108" y="32" fill="#4FCBA0" font-size="8" font-family="monospace">PD-2024-A7F3</text>
+              <rect x="100" y="52" width="88" height="34" rx="4" fill="rgba(244,241,233,0.06)"/>
+              <rect x="106" y="60" width="30" height="3" fill="rgba(244,241,233,0.3)"/>
+              <rect x="106" y="68" width="60" height="3" fill="rgba(244,241,233,0.2)"/>
+              <rect x="106" y="76" width="50" height="3" fill="rgba(244,241,233,0.2)"/>
+            </svg>
+          </div>
+          <div class="ds-say">"Abrimos un MacBook. Ahí está su pasaporte, su factura y todo su historial."</div>
+        </div>
+
+        <div class="demo-step">
+          <div class="ds-num">03</div>
+          <div class="ds-time">~ 20s</div>
+          <div class="ds-screen">Garantía activa</div>
+          <div class="ds-screen-mini">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+              <circle cx="100" cy="50" r="32" fill="none" stroke="rgba(244,241,233,0.1)" stroke-width="6"/>
+              <circle cx="100" cy="50" r="32" fill="none" stroke="#1D9E75" stroke-width="6" stroke-dasharray="140 200" stroke-dashoffset="-30" transform="rotate(-90 100 50)"/>
+              <text x="100" y="48" text-anchor="middle" fill="#F4F1E9" font-size="14" font-weight="600">9</text>
+              <text x="100" y="62" text-anchor="middle" fill="rgba(244,241,233,0.5)" font-size="6">MESES</text>
+            </svg>
+          </div>
+          <div class="ds-say">"El sistema sabe cuánto queda y avisa antes de que expire. Sin papeles."</div>
+        </div>
+
+        <div class="demo-step">
+          <div class="ds-num">04</div>
+          <div class="ds-time">~ 25s</div>
+          <div class="ds-screen">Registrar reparación</div>
+          <div class="ds-screen-mini">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+              <rect x="14" y="14" width="172" height="72" rx="4" fill="rgba(244,241,233,0.05)" stroke="rgba(244,241,233,0.15)"/>
+              <rect x="22" y="22" width="60" height="5" fill="rgba(244,241,233,0.3)"/>
+              <rect x="22" y="34" width="156" height="10" rx="2" fill="rgba(244,241,233,0.1)"/>
+              <rect x="22" y="50" width="156" height="10" rx="2" fill="rgba(244,241,233,0.1)"/>
+              <rect x="22" y="66" width="156" height="10" rx="2" fill="rgba(244,241,233,0.1)"/>
+              <rect x="138" y="78" width="40" height="6" rx="2" fill="#1D9E75"/>
+            </svg>
+          </div>
+          <div class="ds-say">"Añadimos una reparación con su coste y pieza. Se enlaza con un movimiento del libro."</div>
+        </div>
+
+        <div class="demo-step">
+          <div class="ds-num">05</div>
+          <div class="ds-time">~ 35s</div>
+          <div class="ds-screen">Transferir pasaporte</div>
+          <div class="ds-screen-mini">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+              <circle cx="40" cy="50" r="14" fill="rgba(29,158,117,0.2)" stroke="#1D9E75"/>
+              <text x="40" y="54" text-anchor="middle" fill="#4FCBA0" font-size="10" font-family="monospace">A</text>
+              <circle cx="160" cy="50" r="14" fill="rgba(244,241,233,0.06)" stroke="rgba(244,241,233,0.3)" stroke-dasharray="2 2"/>
+              <text x="160" y="54" text-anchor="middle" fill="rgba(244,241,233,0.7)" font-size="10" font-family="monospace">B</text>
+              <line x1="58" y1="50" x2="142" y2="50" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <polygon points="142,50 134,46 134,54" fill="#1D9E75"/>
+              <text x="100" y="38" text-anchor="middle" fill="rgba(244,241,233,0.6)" font-size="7" font-family="monospace">PD + HISTORIAL</text>
+            </svg>
+          </div>
+          <div class="ds-say">"Lo vendemos. La titularidad cambia, el historial viaja. Transacción atómica."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-footer">
+      <span>07 / 09 · Demo</span>
+      <span>Login → Dashboard → Producto → Reparación → Transferencia</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ 8 — IMPACT -->
+<section data-screen-label="08 Impacto">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>08 · Impacto</span></div>
+    </div>
+
+    <div class="body">
+      <div class="impact-grid">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 20px;">— Beneficios</div>
+          <h2 class="h2" style="margin-bottom: 40px;">Lo que cambia<br>para el usuario.</h2>
+
+          <div class="impact-list">
+            <div class="impact-item">
+              <div class="ii-tag">01 · CONTROL</div>
+              <div class="ii-text">Visibilidad real de la economía mensual. <b>Cero hojas de cálculo</b>.</div>
+            </div>
+            <div class="impact-item">
+              <div class="ii-tag">02 · TIEMPO</div>
+              <div class="ii-text">Cualquier factura, garantía o reparación está a <b>3 clics</b>.</div>
+            </div>
+            <div class="impact-item">
+              <div class="ii-tag">03 · DINERO</div>
+              <div class="ii-text">Ninguna garantía se pierde. <b>Avisos antes de expirar</b>.</div>
+            </div>
+            <div class="impact-item">
+              <div class="ii-tag">04 · CONFIANZA</div>
+              <div class="ii-text">Vender de segunda mano con <b>historial verificable</b>.</div>
+            </div>
+            <div class="impact-item">
+              <div class="ii-tag">05 · PLANETA</div>
+              <div class="ii-text">Reparar antes que tirar. Vender antes que descartar. <b>Consumo consciente</b>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="impact-side">
+          <div>
+            <div class="is-eyebrow">— Para el ecosistema</div>
+            <div class="is-quote">El producto deja de morir cuando lo pagas. Empieza a vivir.</div>
+          </div>
+          <div class="is-footer">
+            <span>RF-13 / RF-21</span>
+            <span>RNF-03 Usabilidad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-footer">
+      <span>08 / 09</span>
+      <span>Impacto · Beneficios</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ 9 — CLOSE -->
+<section class="dark" data-screen-label="09 Cierre">
+  <div class="frame">
+    <div class="frame-header">
+      <div class="logo"><span class="logo-mark">A</span><span>AfterPay</span></div>
+      <div class="meta"><span>09 · Cierre</span></div>
+    </div>
+
+    <div class="body" style="flex-direction: column; align-items: stretch; justify-content: center;">
+      <div class="close-wrap">
+        <div class="close-headline">
+          Después de <span class="it">pagar</span><br>empieza lo<br><span class="accent">importante</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="close-bottom">
+      <div class="close-tag">AfterPay unifica tu dinero y tus productos en una sola plataforma — pasaporte digital incluido.</div>
+      <div class="close-cred">
+        <span><b>Grupo G40 · Equipo 04</b></span>
+        <span>DSS · 2025 — 2026</span>
+        <span>Entrega 04 · Pitch &amp; demo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+</body>
+</html>

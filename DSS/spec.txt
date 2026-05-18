@@ -1,0 +1,184 @@
+
+
+-- 1 of 7 --
+
+AFTERPAY
+1. Introducción.
+En los últimos años, el crecimiento de las fuentes de información financiera, junto con la
+digitalización de los procesos de compra y consumo, ha provocado que los usuarios
+gestionen su economía personal de forma fragmentada y poco eficiente. Facturas en papel,
+recibos digitales dispersos, garantías olvidadas y gastos recurrentes poco visibles dificultan
+llevar un control real y actualizado de la situación económica sin invertir una gran cantidad
+de tiempo en recopilar y unificar información.
+Ante esta necesidad creciente del mercado, hemos ideado AfterPay, una solución integral
+diseñada para convertirse en la herramienta central tanto para el control de la economía
+personal como para el seguimiento y gestión del ciclo de vida de los productos adquiridos.
+El objetivo principal del sistema es ofrecer al usuario una visión clara, estructurada y
+accesible de su situación económica, integrando no solo ingresos y gastos, sino también
+información relevante asociada a los productos de su propiedad, como facturas, garantías,
+reparaciones y su evolución a lo largo del tiempo.
+2. Descripción del proyecto.
+AfterPay es una plataforma integral orientada a la gestión unificada de la economía personal
+y del ciclo de vida de los productos adquiridos por el usuario. El sistema ofrece un entorno
+centralizado desde el cual es posible registrar y analizar ingresos, gastos y facturas,
+proporcionando una visión clara y actualizada de la situación económica.
+Como elemento diferenciador, AfterPay incorpora el pasaporte digital del producto, un
+identificador único que centraliza la información asociada a cada bien registrado, incluyendo
+el comprobante de compra, la documentación relevante, el estado de la garantía y el
+historial de reparaciones. Esto permite realizar un seguimiento completo de la vida útil del
+producto y facilita una gestión más eficiente de la postventa.
+La plataforma gestiona activamente las garantías, mostrando su estado en todo momento y
+notificando al usuario cuando se aproximan a su fecha de finalización. Asimismo, permite
+registrar reparaciones y piezas sustituidas, manteniendo un historial técnico que aporta
+trazabilidad y transparencia.
+Toda la información recopilada se integra en un dashboard financiero, desde el cual el
+usuario puede analizar de forma visual y estructurada su situación económica. El sistema
+genera estadísticas sobre ingresos y gastos, identifica tendencias de consumo a lo largo del
+tiempo y permite conocer el ahorro generado en función de la diferencia entre ambos.
+Asimismo, AfterPay facilita el registro de gastos recurrentes, como suministros o alquileres,
+mostrándolos como compromisos económicos futuros que ayudan a planificar el
+presupuesto mensual. A partir de estos datos, el usuario puede definir objetivos de ahorro y
+
+-- 2 of 7 --
+
+realizar un seguimiento de su progreso, favoreciendo una gestión financiera más consciente
+y orientada a la toma de decisiones informadas.
+Adicionalmente, el pasaporte digital puede transferirse a otro usuario en caso de reventa,
+manteniendo el historial completo del producto, lo que incrementa la confianza entre las
+partes y fomenta un consumo más sostenible.
+3. Requisitos funcionales.
+RF - 01: El sistema deberá permitir el registro de usuarios mediante credenciales, asociando
+cada cuenta a un perfil único.
+RF - 02: El sistema permitirá la configuración y modificación de la cuenta asociada al
+usuario.
+RF - 03:El sistema permitirá el acceso a cuentas familiares.
+RF - 04: El sistema permitirá el registro de cada una de las facturas personales del usuario.
+RF - 05: El sistema debe crear un pasaporte digital único por cada producto registrado.
+RF - 06: El sistema permitirá imprimir el pasaporte validado para la reventa del producto.
+RF - 07: El sistema informará al usuario sobre sus tendencias de compra.
+RF - 08: El sistema permitirá el registro de las garantías de cada producto.
+RF - 09: El sistema debe indicar en todo momento el estado de la garantía del producto.
+RF - 010: El sistema notificará al usuario cuando una garantía esté cerca de su finalización.
+RF - 11: El sistema debe permitir registrar una reparación asociada a un producto.
+RF - 12: El sistema deberá mantener un historial completo de reparaciones por producto.
+RF - 13: El sistema analizará los datos creando un dashboard financiero.
+RF - 14: El sistema indicará cuánto ha ahorrado el usuario en función de los ingresos y
+gastos.
+RF - 15: El sistema generará estadísticas sobre el consumo del usuario, creará tablas que
+indiquen cómo evoluciona.
+RF - 16: El sistema permitirá categorizar los gastos e ingresos de forma manual o con
+sugerencias automáticas.
+RF - 17: El sistema permitirá registrar gastos recurrentes (agua, luz, alquiler…) y mostrarlo
+como compromisos futuros.
+RF - 18: El sistema permitirá definir objetivos de ahorro (viaje, fondo emergencia…) y medir
+el progreso.
+RF - 19: El sistema permitirá adjuntar documentación que complemente el pasaporte digital.
+RF - 20: El sistema debe permitir eliminar o archivar productos dados de baja por el usuario.
+RF - 21: El sistema deberá permitir el traspaso del pasaporte digital de un producto a otro
+usuario cuando este sea vendido, manteniendo el historial completo del producto y
+actualizando la titularidad del mismo.
+
+-- 3 of 7 --
+
+4. Requisitos no funcionales:
+En este apartado se especifican los límites, restricciones y condiciones de operación del
+sistema, incluyendo métricas cuantificables como tiempos de respuesta, niveles de
+disponibilidad, tolerancia a fallos y capacidad de crecimiento, con el objetivo de asegurar
+una experiencia de usuario satisfactoria y un servicio estable a lo largo del tiempo. Cada
+requisito no funcional incluye un criterio de aceptación que permite verificar objetivamente
+su cumplimiento.
+RNF01 - Rendimiento:
+El sistema AfterPay deberá ser capaz de gestionar usuarios concurrentes sin degradación
+perceptible del rendimiento. En condiciones normales de operación, el sistema deberá
+soportar al menos 500 usuarios simultáneos realizando operaciones habituales como
+autenticación, consulta de productos, visualización del dashboard financiero y registro de
+gastos o reparaciones.
+El 99 % de las transacciones del sistema deberá presentar un tiempo de respuesta inferior a
+2 segundos, mientras que el 100 % de las transacciones no deberá superar los 3 segundos,
+excluyendo operaciones de mantenimiento programado.
+Las operaciones que impliquen acceso a grandes volúmenes de datos, como la carga del
+historial financiero o del pasaporte digital de un producto, deberán completarse sin bloquear
+otras funcionalidades del sistema.
+→ Criterio de aceptación: El sistema supera pruebas de carga simulando 500 usuarios
+concurrentes manteniendo los tiempos de respuesta establecidos.
+RNF02 - Seguridad:
+El sistema deberá garantizar la confidencialidad, integridad y protección de los datos
+personales y financieros almacenados.
+Las credenciales de los usuarios deberán almacenarse utilizando algoritmos de cifrado
+robustos, empleando hashing seguro para contraseñas y cifrado AES de 256 bits para la
+información sensible almacenada.
+Todas las comunicaciones entre cliente y servidor deberán realizarse mediante protocolos
+seguros (HTTPS/TLS).
+El sistema deberá registrar todas las operaciones críticas, incluyendo inicios de sesión,
+transferencias de pasaportes digitales y modificaciones de datos sensibles, conservando
+estos registros durante un periodo mínimo de 12 meses.
+Para prevenir ataques de fuerza bruta, el sistema deberá bloquear temporalmente la cuenta
+tras 5 intentos fallidos consecutivos de autenticación, permitiendo su desbloqueo
+únicamente tras un periodo de espera o mediante verificación adicional.
+
+-- 4 of 7 --
+
+→ Criterio de aceptación: Las auditorías de seguridad confirman que los datos sensibles no
+son accesibles sin autorización y que los mecanismos de bloqueo funcionan correctamente.
+RNF03 - Usabilidad:
+El sistema deberá proporcionar una interfaz gráfica intuitiva y coherente, permitiendo que un
+usuario sin conocimientos técnicos pueda utilizar las funcionalidades principales del sistema
+sin necesidad de formación previa.
+Al menos el 90 % de los usuarios nuevos deberá ser capaz de:
+● registrarse en el sistema,
+● acceder a su cuenta,
+● consultar el dashboard financiero,
+● localizar el pasaporte digital de un producto,
+en un tiempo máximo de 10 minutos desde su primer acceso.
+Las funcionalidades más utilizadas deberán ser accesibles en un máximo de 3 interacciones
+(clics o acciones) desde la pantalla principal.
+Asimismo, el sistema deberá ofrecer mensajes claros de error y confirmación para evitar
+confusiones durante el uso.
+→ Criterio de aceptación: Pruebas de usabilidad con usuarios representativos confirman
+que al menos el 90 % completa las tareas definidas dentro del tiempo y número de
+interacciones establecidos.
+RNF04 - Disponibilidad:
+El sistema deberá garantizar una disponibilidad mínima del 99 % del tiempo a lo largo del
+año, permitiendo el acceso a los usuarios en cualquier momento del día.
+El acceso a las bases de datos internas deberá mantenerse activo para asegurar la
+actualización en tiempo real de la información financiera y de los productos registrados.
+Durante periodos de mantenimiento planificado, el tiempo máximo de indisponibilidad no
+deberá superar los 10 minutos, asegurando una rápida recuperación del servicio.
+La probabilidad de error del sistema no deberá ser superior al 0,05 %, garantizando una
+elevada estabilidad operativa.
+→ Criterio de aceptación: Los registros de disponibilidad confirman que el sistema cumple el
+porcentaje mínimo exigido.
+
+-- 5 of 7 --
+
+RNF05 - Escalabilidad:
+El sistema deberá ser escalable, permitiendo el crecimiento progresivo tanto en número de
+usuarios como en volumen de datos gestionados, sin afectar negativamente al rendimiento
+ni a la disponibilidad del servicio.
+El sistema deberá soportar un incremento de al menos el 200 % del número inicial de
+usuarios concurrentes y del volumen de productos registrados, manteniendo los tiempos de
+respuesta definidos en los requisitos de rendimiento.
+La arquitectura del sistema deberá permitir la incorporación de nuevas funcionalidades (por
+ejemplo, integración con comercios, servicios técnicos o fabricantes) sin necesidad de
+rediseñar los componentes existentes.
+→ Criterio de aceptación: El sistema mantiene los niveles de rendimiento y disponibilidad
+tras pruebas de carga que simulan el crecimiento definido.
+RNF06 - Portabilidad:
+El sistema deberá ser accesible desde una amplia variedad de dispositivos, incluyendo
+ordenadores de sobremesa, portátiles, tablets y dispositivos móviles, utilizando un
+navegador web estándar.
+Al menos el 80 % de los componentes críticos, como la base de datos, los servicios de
+autenticación y la lógica de negocio, deberán estar alojados en un servidor centralizado,
+reduciendo el riesgo de inconsistencias y facilitando la administración.
+El sistema deberá desarrollarse utilizando tecnologías multiplataforma, como Java o .NET,
+permitiendo su despliegue tanto en entornos Windows como Linux, y facilitando futuras
+migraciones de infraestructura.
+→ Criterio de aceptación: El sistema funciona correctamente en distintos sistemas
+operativos y dispositivos sin pérdida de funcionalidad.
+
+-- 6 of 7 --
+
+5. Diagrama de casos de uso:
+
+-- 7 of 7 --
+

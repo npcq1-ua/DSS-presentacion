@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfterPay · Mockups · G40-E04</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+    }
+
+    :root {
+      --ap-accent: #1D9E75;
+      --ap-accent-light: #E1F5EE;
+      --ap-accent-dark: #0F6E56;
+      --ap-danger: #E24B4A;
+      --ap-danger-light: #FCEBEB;
+      --ap-warning: #BA7517;
+      --ap-warning-light: #FAEEDA;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f4f0;
+      --bg-tertiary: #eeede8;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555550;
+      --text-tertiary: #888780;
+      --border: rgba(0, 0, 0, 0.12);
+      --border-strong: rgba(0, 0, 0, 0.22);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --sidebar: 220px;
+    }
+
+    .shell {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-tertiary);
+    }
+
+    .sidebar {
+      width: var(--sidebar);
+      background: var(--bg-primary);
+      border-right: 0.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-logo {
+      padding: 20px 18px 16px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--ap-accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: white;
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .nav-section {
+      padding: 12px 0 0;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      padding: 0 18px 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      transition: background 0.1s;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--ap-accent-light);
+      color: var(--ap-accent-dark);
+      font-weight: 500;
+    }
+
+    .nav-item svg {
+      width: 16px;
+      height: 16px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      opacity: 1;
+    }
+
+    .nav-spacer {
+      height: 8px;
+    }
+
+    .sidebar-footer {
+      padding: 14px 18px;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ap-accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ap-accent-dark);
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .user-book {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 52px;
+      background: var(--bg-primary);
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      flex-shrink: 0;
+    }
+
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      cursor: pointer;
+      border: 0.5px solid var(--border-strong);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background 0.1s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--bg-secondary);
+    }
+
+    .btn-primary {
+      background: var(--ap-accent);
+      color: white;
+      border-color: var(--ap-accent-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--ap-accent-dark);
+    }
+
+    .btn-danger {
+      background: var(--ap-danger-light);
+      color: var(--ap-danger);
+      border-color: var(--ap-danger);
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .stat-value.green {
+      color: var(--ap-accent);
+    }
+
+    .stat-value.red {
+      color: var(--ap-danger);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-top: 3px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      padding: 13px 16px;
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 9px 16px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg-secondary);
+      cursor: pointer;
+    }
+
+    td {
+      padding: 10px 16px;
+      color: var(--text-primary);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-secondary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .badge-green {
+      background: #E1F5EE;
+      color: #0F6E56;
+    }
+
+    .badge-red {
+      background: #FCEBEB;
+      color: #A32D2D;
+    }
+
+    .badge-blue {
+      background: #E6F1FB;
+      color: #0C447C;
+    }
+
+    .badge-amber {
+      background: #FAEEDA;
+      color: #854F0B;
+    }
+
+    .badge-gray {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 0.5px solid var(--border);
+    }
+
+    .action-btn {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border);
+      background: var(--bg-primary);
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-family: inherit;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-secondary);
+    }
+
+    .action-btn.del {
+      color: var(--ap-danger);
+      border-color: var(--ap-danger);
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-top: 0.5px solid var(--border);
+      background: var(--bg-secondary);
+    }
+
+    .pag-info {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .pag-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .pag-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border);
+      background: var(--bg-primary);
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: inherit;
+    }
+
+    .pag-btn.active {
+      background: var(--ap-accent);
+      color: white;
+      border-color: var(--ap-accent-dark);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    .search-input {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border);
+      background: var(--bg-primary);
+      font-size: 13px;
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+      width: auto;
+    }
+
+    .search-input:focus {
+      border-color: var(--ap-accent);
+    }
+
+    .select {
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border);
+      background: var(--bg-primary);
+      font-size: 13px;
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border);
+      background: var(--bg-primary);
+      font-size: 13px;
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--ap-accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--bg-secondary);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 6px 0;
+      border: 0.5px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--ap-accent);
+      border-radius: 4px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 0.5px solid var(--border);
+      font-size: 13px;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-key {
+      color: var(--text-secondary);
+    }
+
+    .detail-val {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 18px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .tab {
+      padding: 9px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -0.5px;
+      transition: color 0.1s;
+    }
+
+    .tab:hover {
+      color: var(--text-primary);
+    }
+
+    .tab.active {
+      color: var(--ap-accent);
+      border-bottom-color: var(--ap-accent);
+      font-weight: 500;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--border-strong);
+      padding: 24px;
+      width: 460px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      color: var(--text-primary);
+    }
+
+    .modal-hidden {
+      display: none !important;
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .alert-success {
+      background: #E1F5EE;
+      color: #0F6E56;
+      border: 0.5px solid #9FE1CB;
+    }
+
+    .alert-hidden {
+      display: none;
+    }
+
+    .sort-arrow {
+      cursor: pointer;
+      color: var(--text-tertiary);
+      font-size: 10px;
+      margin-left: 3px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      border: 0.5px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      transition: all 0.1s;
+    }
+
+    .chip:hover {
+      background: var(--bg-secondary);
+    }
+
+    .chip.active {
+      background: var(--ap-accent-light);
+      color: var(--ap-accent-dark);
+      border-color: var(--ap-accent);
+      font-weight: 500;
+    }
+
+    .info-box {
+      background: var(--ap-accent-light);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--ap-accent-dark);
+      border: 0.5px solid #9FE1CB;
+    }
+
+    .card-padded {
+      padding: 16px;
+    }
+
+    /* ── User menu ── */
+    .umenu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .umenu-item:hover {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .umenu-item svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .umenu-item:hover svg {
+      opacity: 1;
+    }
+
+    .umenu-danger {
+      color: var(--ap-danger) !important;
+    }
+
+    .umenu-danger svg {
+      opacity: 0.7;
+    }
+
+    .umenu-danger:hover {
+      background: var(--ap-danger-light) !important;
+    }
+
+    /* ── Responsive ── */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--text-primary);
+    }
+
+    .hamburger svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 199;
+    }
+
+    .sidebar-overlay.open {
+      display: block;
+    }
+
+    /* Tabla con scroll horizontal en móvil */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 200;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        width: 260px;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .topbar {
+        padding: 0 14px;
+        gap: 8px;
+      }
+
+      .topbar-title {
+        font-size: 14px;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-actions .btn span {
+        display: none;
+      }
+
+      .topbar-actions .btn {
+        padding: 7px 10px;
+      }
+
+      .content {
+        padding: 14px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .stat-value {
+        font-size: 18px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .search-row {
+        flex-wrap: wrap;
+      }
+
+      .search-row .select {
+        flex: 1 1 calc(50% - 4px);
+        min-width: 120px;
+        width: auto !important;
+      }
+
+      .search-row .search-input {
+        width: 100%;
+      }
+
+      .search-row .btn {
+        width: 100%;
+        justify-content: center;
+        margin-top: 2px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: 1;
+      }
+
+      .modal {
+        padding: 18px 16px;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      }
+
+      .modal-overlay {
+        align-items: flex-end;
+      }
+
+      .tab-row {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+      }
+
+      .tab {
+        white-space: nowrap;
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+
+      .pagination {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .card-header {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .card-header .btn {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      /* Ocultar columnas menos importantes en tablas */
+      .hide-mobile {
+        display: none !important;
+      }
+
+      /* Filas de detalle apiladas */
+      .detail-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .detail-val {
+        font-size: 13px;
+      }
+
+      .two-col .card {
+        margin-bottom: 14px;
+      }
+
+      .form-actions {
+        flex-direction: column-reverse;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Barra de navegación inferior en móvil */
+      .bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-primary);
+        border-top: 0.5px solid var(--border);
+        z-index: 150;
+        height: 58px;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .bottom-nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        cursor: pointer;
+        color: var(--text-tertiary);
+        font-size: 10px;
+        padding: 6px 4px;
+        border: none;
+        background: none;
+        font-family: inherit;
+      }
+
+      .bottom-nav-item svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .bottom-nav-item.active {
+        color: var(--ap-accent);
+      }
+
+      .bottom-nav-item span {
+        font-size: 10px;
+      }
+
+      .content {
+        padding-bottom: 72px;
+      }
+
+      .shell {
+        height: 100dvh;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .bottom-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: none;
+      }
+    }
+
+    /* Tablas con columnas ocultables en móvil ya configuradas arriba */
+  </style>
+</head>
+
+<body>
+
+  <div class="shell">
+    <!-- SIDEBAR OVERLAY (móvil) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">
+          <div class="logo-icon">
+            <svg viewBox="0 0 16 16">
+              <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm1 9.5H7V6l-1.5 1V5.5L8 4l2 1.5V7L8.5 6v4.5z" />
+            </svg>
+          </div>
+          <span class="logo-text">AfterPay</span>
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Finanzas</div>
+        <div class="nav-item active" onclick="showScreen('dashboard')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M1 2h6v6H1V2zm8 0h6v3H9V2zm0 5h6v7H9V7zM1 10h6v4H1v-4z" />
+          </svg>
+          Panel general
+        </div>
+        <div class="nav-item" onclick="showScreen('movimientos')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 1l3 5H5l3-5zm0 14l-3-5h6l-3 5zM1 7h14v2H1V7z" />
+          </svg>
+          Movimientos
+        </div>
+        <div class="nav-item" onclick="showScreen('facturas')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path
+              d="M3 1h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm1 3v1h8V4H4zm0 3v1h8V7H4zm0 3v1h5v-1H4z" />
+          </svg>
+          Facturas
+        </div>
+        <div class="nav-item" onclick="showScreen('ahorro')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm1 9.5H7v-5l-1.5 1V5l2.5-1.5V10.5z" />
+          </svg>
+          Ahorro
+        </div>
+        <div class="nav-item" onclick="showScreen('recurrentes')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2 8a6 6 0 0 1 11-3H10v2h5V2h-2v2.5A8 8 0 1 0 15 10h-2a6 6 0 0 1-11-2z" />
+          </svg>
+          Gastos fijos
+        </div>
+        <div class="nav-spacer"></div>
+        <div class="nav-label">Organización</div>
+        <div class="nav-item" onclick="showScreen('libros')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2 2h5v12H2V2zm7 0h5v12H9V2zm1 1v10h3V3h-3zM3 3v10h3V3H3z" />
+          </svg>
+          Libros financieros
+        </div>
+        <div class="nav-item" onclick="showScreen('compartidos')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path
+              d="M5 3a3 3 0 1 0 0 6A3 3 0 0 0 5 3zm6 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM1 13c0-2.2 1.8-4 4-4s4 1.8 4 4H1zm6.4-3.5A5 5 0 0 1 15 13h-4a5 5 0 0 0-3.6-3.5z" />
+          </svg>
+          Gastos compartidos
+        </div>
+        <div class="nav-spacer"></div>
+        <div class="nav-label">Productos</div>
+        <div class="nav-item" onclick="showScreen('productos')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path
+              d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2L13 6l-5 3-5-3 5-2.8zM2 7.4l5 2.9v3.3L2 10.7V7.4zm6 6.2V10l5-2.9v3.3l-5 2.9z" />
+          </svg>
+          Mis productos
+        </div>
+        <div class="nav-item" onclick="showScreen('garantias')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 1l5 2v5c0 3-2 5.5-5 6.5C5.5 13.5 3 11 3 8V3l5-2z" />
+          </svg>
+          Garantías
+        </div>
+        <div class="nav-item" onclick="showScreen('grupos')">
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M1 3h14v2H1V3zm2 4h10v2H3V7zm2 4h6v2H5v-2z" />
+          </svg>
+          Grupos de productos
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip" onclick="toggleUserMenu()" style="cursor:pointer; user-select:none;">
+          <div class="avatar">SR</div>
+          <div style="flex:1;">
+            <div class="user-name">Santiago R.</div>
+            <div class="user-book">Libro Personal</div>
+          </div>
+          <svg id="user-chevron" viewBox="0 0 16 16" fill="currentColor"
+            style="width:14px; height:14px; color:var(--text-tertiary); transition:transform 0.2s; flex-shrink:0;">
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </div>
+
+        <!-- Dropdown -->
+        <div id="user-menu"
+          style="display:none; position:absolute; bottom:70px; left:12px; right:12px; background:var(--bg-primary); border:0.5px solid var(--border-strong); border-radius:var(--radius-lg); box-shadow:0 4px 20px rgba(0,0,0,0.1); overflow:hidden; z-index:300;">
+
+          <!-- Cabecera usuario -->
+          <div style="padding:14px 16px; border-bottom:0.5px solid var(--border); background:var(--bg-secondary);">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="avatar" style="width:36px; height:36px; font-size:14px;">SR</div>
+              <div>
+                <div style="font-size:13.5px; font-weight:500; color:var(--text-primary);">Santiago Redondo</div>
+                <div style="font-size:11px; color:var(--text-tertiary);">santiago@email.com</div>
+                <div style="font-size:10px; color:var(--text-tertiary); margin-top:1px;">estadoCuenta: <span
+                    style="color:var(--ap-accent); font-weight:500;">ACTIVA</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección: Perfil -->
+          <div style="padding:6px 0; border-bottom:0.5px solid var(--border);">
+            <div
+              style="padding:2px 12px 4px; font-size:10px; font-weight:500; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.06em;">
+              Perfil</div>
+            <div class="umenu-item" onclick="showModal('modal-perfil')">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6a5 5 0 0 1 10 0H3z" />
+              </svg>
+              Editar perfil
+            </div>
+            <div class="umenu-item" onclick="showModal('modal-password')">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path
+                  d="M8 1a4 4 0 0 0-4 4v1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1V5a4 4 0 0 0-4-4zm0 2a2 2 0 0 1 2 2v1H6V5a2 2 0 0 1 2-2zm0 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" />
+              </svg>
+              Cambiar contraseña
+            </div>
+          </div>
+
+          <!-- Sección: Libro activo -->
+          <div style="padding:6px 0; border-bottom:0.5px solid var(--border);">
+            <div
+              style="padding:2px 12px 4px; font-size:10px; font-weight:500; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.06em;">
+              Libro activo</div>
+            <div class="umenu-item" onclick="showModal('modal-libro-config')">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M2 2h5v12H2V2zm7 0h5v12H9V2zm1 1v10h3V3h-3zM3 3v10h3V3H3z" />
+              </svg>
+              Configurar libro "Personal"
+            </div>
+            <div class="umenu-item" onclick="showScreen('libros')">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 1l3 5H5l3-5zm0 14l-3-5h6l-3 5zM1 7h14v2H1V7z" />
+              </svg>
+              Cambiar libro activo
+            </div>
+          </div>
+
+          <!-- Sección: Preferencias -->
+          <div style="padding:6px 0; border-bottom:0.5px solid var(--border);">
+            <div
+              style="padding:2px 12px 4px; font-size:10px; font-weight:500; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.06em;">
+              Preferencias</div>
+            <div class="umenu-item" onclick="showModal('modal-notificaciones')">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 1a5 5 0 0 0-5 5v3l-1.5 2.5h13L13 9V6a5 5 0 0 0-5-5zm0 14a2 2 0 0 1-2-2h4a2 2 0 0 1-2 2z" />
+              </svg>
+              Notificaciones
+              <span
+                style="margin-left:auto; background:var(--ap-accent-light); color:var(--ap-accent-dark); font-size:10px; font-weight:500; padding:2px 7px; border-radius:10px;">3</span>
+            </div>
+            <div class="umenu-item" onclick="showModal('modal-categorias')">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M1 3h14v2H1V3zm2 4h10v2H3V7zm2 4h6v2H5v-2z" />
+              </svg>
+              Gestionar categorías
+            </div>
+          </div>
+
+          <!-- Cerrar sesión -->
+          <div style="padding:6px 0;">
+            <div class="umenu-item umenu-danger" onclick="window.location.href='G40-E04-Login.html'">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path
+                  d="M6 2H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3v-2H4V4h2V2zm4 10l-1.4-1.4L10.2 9H6V7h4.2L8.6 5.4 10 4l4 4-4 4z" />
+              </svg>
+              Cerrar sesión
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <button class="hamburger" onclick="toggleSidebar()" aria-label="Menú">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path d="M2 5h16v2H2V5zm0 4h16v2H2V9zm0 4h16v2H2v-2z" />
+          </svg>
+        </button>
+        <div class="topbar-title" id="topbar-title">Panel general</div>
+        <div class="topbar-actions" id="topbar-actions">
+          <button class="btn btn-primary" onclick="showModal('modal-mov')">+ Nuevo movimiento</button>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <!-- ═══════════════ DASHBOARD ═══════════════ -->
+        <div class="screen active" id="screen-dashboard">
+          <div id="alert-mov" class="alert alert-success alert-hidden">Movimiento registrado correctamente.</div>
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">Ingresos este mes</div>
+              <div class="stat-value green">3.200 €</div>
+              <div class="stat-sub">Nómina + venta</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Gastos este mes</div>
+              <div class="stat-value red">1.847 €</div>
+              <div class="stat-sub">12 movimientos</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Balance neto</div>
+              <div class="stat-value">+1.353 €</div>
+              <div class="stat-sub">Saldo mes actual</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Ahorro acumulado</div>
+              <div class="stat-value">680 €</div>
+              <div class="stat-sub">De 1.200 € meta</div>
+            </div>
+          </div>
+          <div class="two-col" style="align-items: stretch;">
+            <!-- Columna izquierda: últimos movimientos -->
+            <div style="display:flex; flex-direction:column;">
+              <div class="section-title">Últimos movimientos</div>
+              <div class="card" style="flex:1; margin-bottom:0; display:flex; flex-direction:column;">
+                <div style="flex:1;">
+                  <table style="width:100%;">
+                    <thead>
+                      <tr>
+                        <th>Concepto</th>
+                        <th>Categoría</th>
+                        <th>Importe</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Reparación MacBook</td>
+                        <td><span class="badge badge-amber">Tecnología</span></td>
+                        <td style="color:var(--ap-danger); font-weight:500">−120,00 €</td>
+                      </tr>
+                      <tr>
+                        <td>Nómina marzo</td>
+                        <td><span class="badge badge-green">Ingresos</span></td>
+                        <td style="color:var(--ap-accent); font-weight:500">+2.100,00 €</td>
+                      </tr>
+                      <tr>
+                        <td>Alquiler</td>
+                        <td><span class="badge badge-gray">Vivienda</span></td>
+                        <td style="color:var(--ap-danger); font-weight:500">−850,00 €</td>
+                      </tr>
+                      <tr>
+                        <td>Spotify</td>
+                        <td><span class="badge badge-blue">Suscripciones</span></td>
+                        <td style="color:var(--ap-danger); font-weight:500">−10,99 €</td>
+                      </tr>
+                      <tr>
+                        <td>Supermercado</td>
+                        <td><span class="badge badge-gray">Alimentación</span></td>
+                        <td style="color:var(--ap-danger); font-weight:500">−87,40 €</td>
+                      </tr>
+                      <tr>
+                        <td>Netflix</td>
+                        <td><span class="badge badge-blue">Suscripciones</span></td>
+                        <td style="color:var(--ap-danger); font-weight:500">−17,99 €</td>
+                      </tr>
+                      <tr>
+                        <td>Venta MacBook</td>
+                        <td><span class="badge badge-green">Ingresos</span></td>
+                        <td style="color:var(--ap-accent); font-weight:500">+1.100,00 €</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="padding:10px 16px; border-top:0.5px solid var(--border); margin-top:auto;">
+                  <button class="btn" style="font-size:12px; width:100%; justify-content:center;"
+                    onclick="showScreen('movimientos')">Ver todos los movimientos</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: ahorro + gastos fijos en una sola card -->
+            <div style="display:flex; flex-direction:column;">
+              <div class="section-title">Resumen financiero</div>
+              <div class="card" style="flex:1; margin-bottom:0; overflow:hidden;">
+
+                <!-- Bloque ahorro -->
+                <div style="padding:14px 16px; border-bottom:0.5px solid var(--border);">
+                  <div
+                    style="font-size:11px; font-weight:500; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:12px;">
+                    Objetivos de ahorro</div>
+                  <div style="margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                      <span style="font-weight:500;">Vacaciones verano</span>
+                      <span style="color:var(--text-secondary); font-size:12px;">680 / 1.200 €</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div class="progress-bar-fill" style="width:57%"></div>
+                    </div>
+                    <div style="font-size:11px; color:var(--text-tertiary); margin-top:3px;">Vence 30 jun · 57%
+                      completado</div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                      <span style="font-weight:500;">Fondo emergencia</span>
+                      <span style="color:var(--text-secondary); font-size:12px;">300 / 2.000 €</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div class="progress-bar-fill" style="width:15%"></div>
+                    </div>
+                    <div style="font-size:11px; color:var(--text-tertiary); margin-top:3px;">Sin fecha límite · 15%
+                      completado</div>
+                  </div>
+                </div>
+
+                <!-- Bloque gastos fijos -->
+                <div style="padding:14px 16px;">
+                  <div
+                    style="font-size:11px; font-weight:500; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">
+                    Gastos fijos activos</div>
+                  <div
+                    style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:0.5px solid var(--border); font-size:13px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <div
+                        style="width:6px; height:6px; border-radius:50%; background:var(--ap-accent); flex-shrink:0;">
+                      </div>
+                      <span>Alquiler</span>
+                    </div>
+                    <span style="font-weight:500; color:var(--text-primary);">850 € <span
+                        style="font-size:11px; color:var(--text-tertiary); font-weight:400;">/mes</span></span>
+                  </div>
+                  <div
+                    style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:0.5px solid var(--border); font-size:13px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <div
+                        style="width:6px; height:6px; border-radius:50%; background:var(--ap-accent); flex-shrink:0;">
+                      </div>
+                      <span>Spotify</span>
+                    </div>
+                    <span style="font-weight:500; color:var(--text-primary);">10,99 € <span
+                        style="font-size:11px; color:var(--text-tertiary); font-weight:400;">/mes</span></span>
+                  </div>
+                  <div
+                    style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; font-size:13px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <div
+                        style="width:6px; height:6px; border-radius:50%; background:var(--ap-accent); flex-shrink:0;">
+                      </div>
+                      <span>Netflix</span>
+                    </div>
+                    <span style="font-weight:500; color:var(--text-primary);">17,99 € <span
+                        style="font-size:11px; color:var(--text-tertiary); font-weight:400;">/mes</span></span>
+                  </div>
+                  <div
+                    style="margin-top:10px; padding-top:10px; border-top:0.5px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:12px; color:var(--text-tertiary);">Total mensual comprometido</span>
+                    <span style="font-size:13px; font-weight:500; color:var(--ap-danger);">878,98 €</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ MOVIMIENTOS ═══════════════ -->
+        <div class="screen" id="screen-movimientos">
+          <div class="search-row">
+            <input class="search-input" type="text" placeholder="Buscar por concepto..." id="mov-search"
+              oninput="filterMovimientos()">
+            <select class="select" id="mov-cat" onchange="filterMovimientos()" style="width:180px; flex-shrink:0;">
+              <option value="">Todas las categorías</option>
+              <option>Tecnología</option>
+              <option>Vivienda</option>
+              <option>Ingresos</option>
+              <option>Suscripciones</option>
+              <option>Alimentación</option>
+              <option>Transporte</option>
+            </select>
+            <select class="select" id="mov-tipo" onchange="filterMovimientos()" style="width:130px; flex-shrink:0;">
+              <option value="">Todos los tipos</option>
+              <option>GASTO</option>
+              <option>INGRESO</option>
+            </select>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-header-title">Movimientos financieros</span>
+            </div>
+            <div class="table-scroll">
+              <table id="mov-table">
+                <thead>
+                  <tr>
+                    <th onclick="sortMovimientos('fecha')" style="cursor:pointer">Fecha <span
+                        class="sort-arrow">↕</span></th>
+                    <th onclick="sortMovimientos('concepto')" style="cursor:pointer">Concepto <span
+                        class="sort-arrow">↕</span></th>
+                    <th class="hide-mobile" onclick="sortMovimientos('tipo')" style="cursor:pointer">Tipo <span
+                        class="sort-arrow">↕</span></th>
+                    <th class="hide-mobile" onclick="sortMovimientos('cat')" style="cursor:pointer">Categoría <span
+                        class="sort-arrow">↕</span></th>
+                    <th onclick="sortMovimientos('imp')" style="cursor:pointer">Importe <span
+                        class="sort-arrow">↕</span></th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="mov-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span class="pag-info" id="mov-pag-info">Mostrando 1–5 de 7 registros</span>
+              <div class="pag-btns">
+                <button class="pag-btn" onclick="movPage(-1)">←</button>
+                <button class="pag-btn active" id="mov-pg1">1</button>
+                <button class="pag-btn" id="mov-pg2">2</button>
+                <button class="pag-btn" onclick="movPage(1)">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ FACTURAS ═══════════════ -->
+        <div class="screen" id="screen-facturas">
+          <div class="search-row">
+            <input class="search-input" type="text" placeholder="Buscar por proveedor o número...">
+            <select class="select" style="width:200px; flex-shrink:0;">
+              <option>Todas</option>
+              <option>Vinculada a producto</option>
+              <option>Sin vincular</option>
+            </select>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-header-title">Facturas</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Número</th>
+                    <th>Proveedor</th>
+                    <th class="hide-mobile">Fecha</th>
+                    <th>Importe</th>
+                    <th class="hide-mobile">Producto vinculado</th>
+                    <th class="hide-mobile">Movimiento</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-family:monospace; font-size:12px">FAC-2024-001</td>
+                    <td>Apple Spain SL</td>
+                    <td>12/01/2024</td>
+                    <td style="font-weight:500">2.499,00 €</td>
+                    <td><span class="badge badge-blue">MacBook Pro 14"</span></td>
+                    <td><span class="badge badge-green">Vinculado</span></td>
+                    <td><button class="action-btn">Ver PDF</button> <button class="action-btn">Editar</button> <button
+                        class="action-btn del">Borrar</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-family:monospace; font-size:12px">FAC-2024-002</td>
+                    <td>iFixit Madrid</td>
+                    <td>03/03/2024</td>
+                    <td style="font-weight:500">120,00 €</td>
+                    <td><span class="badge badge-blue">MacBook Pro 14"</span></td>
+                    <td><span class="badge badge-green">Vinculado</span></td>
+                    <td><button class="action-btn">Ver PDF</button> <button class="action-btn">Editar</button> <button
+                        class="action-btn del">Borrar</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-family:monospace; font-size:12px">FAC-2024-003</td>
+                    <td>Mercadona SA</td>
+                    <td>10/03/2024</td>
+                    <td style="font-weight:500">87,40 €</td>
+                    <td><span class="badge badge-gray">—</span></td>
+                    <td><span class="badge badge-gray">Sin vincular</span></td>
+                    <td><button class="action-btn">Ver PDF</button> <button class="action-btn">Editar</button> <button
+                        class="action-btn del">Borrar</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span class="pag-info">Mostrando 1–3 de 3 registros</span>
+              <div class="pag-btns"><button class="pag-btn active">1</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ AHORRO ═══════════════ -->
+        <div class="screen" id="screen-ahorro">
+          <div class="card">
+            <div class="card-header"><span class="card-header-title">Objetivos de ahorro</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th onclick style="cursor:pointer">Nombre <span class="sort-arrow">↕</span></th>
+                    <th>Meta</th>
+                    <th>Ahorrado</th>
+                    <th>Progreso</th>
+                    <th>Vencimiento</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:500">Vacaciones verano</td>
+                    <td>1.200,00 €</td>
+                    <td style="color:var(--ap-accent); font-weight:500">680,00 €</td>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <div class="progress-bar-bg" style="width:80px; margin:0;">
+                          <div class="progress-bar-fill" style="width:57%"></div>
+                        </div>
+                        <span style="font-size:11px; color:var(--text-tertiary)">57%</span>
+                      </div>
+                    </td>
+                    <td>30/06/2024</td>
+                    <td>
+                      <button class="action-btn" onclick="showModal('modal-aporte')">+ Aporte</button>
+                      <button class="action-btn">Editar</button>
+                      <button class="action-btn del">Borrar</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">Fondo emergencia</td>
+                    <td>2.000,00 €</td>
+                    <td style="color:var(--ap-accent); font-weight:500">300,00 €</td>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <div class="progress-bar-bg" style="width:80px; margin:0;">
+                          <div class="progress-bar-fill" style="width:15%"></div>
+                        </div>
+                        <span style="font-size:11px; color:var(--text-tertiary)">15%</span>
+                      </div>
+                    </td>
+                    <td><span class="badge badge-gray">Sin fecha</span></td>
+                    <td>
+                      <button class="action-btn" onclick="showModal('modal-aporte')">+ Aporte</button>
+                      <button class="action-btn">Editar</button>
+                      <button class="action-btn del">Borrar</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ RECURRENTES ═══════════════ -->
+        <div class="screen" id="screen-recurrentes">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div class="chip-row" style="margin:0">
+              <div class="chip active" onclick="filterChip(this,'rec-tbody','')">Todos</div>
+              <div class="chip" onclick="filterChip(this,'rec-tbody','Activo')">Activos</div>
+              <div class="chip" onclick="filterChip(this,'rec-tbody','Pausado')">Pausados</div>
+              <div class="chip" onclick="filterChip(this,'rec-tbody','Cancelado')">Cancelados</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-header-title">Gastos recurrentes</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Importe</th>
+                    <th class="hide-mobile">Frecuencia</th>
+                    <th class="hide-mobile">Día cobro</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="rec-tbody">
+                  <tr data-estado="Activo">
+                    <td style="font-weight:500">Alquiler</td>
+                    <td>850,00 €</td>
+                    <td class="hide-mobile">Mensual</td>
+                    <td class="hide-mobile">1</td>
+                    <td><span class="badge badge-green">Activo</span></td>
+                    <td><button class="action-btn">Editar</button> <button class="action-btn">Pausar</button> <button
+                        class="action-btn del">Borrar</button></td>
+                  </tr>
+                  <tr data-estado="Activo">
+                    <td style="font-weight:500">Spotify</td>
+                    <td>10,99 €</td>
+                    <td class="hide-mobile">Mensual</td>
+                    <td class="hide-mobile">7</td>
+                    <td><span class="badge badge-green">Activo</span></td>
+                    <td><button class="action-btn">Editar</button> <button class="action-btn">Pausar</button> <button
+                        class="action-btn del">Borrar</button></td>
+                  </tr>
+                  <tr data-estado="Pausado">
+                    <td style="font-weight:500">Netflix</td>
+                    <td>17,99 €</td>
+                    <td class="hide-mobile">Mensual</td>
+                    <td class="hide-mobile">15</td>
+                    <td><span class="badge badge-amber">Pausado</span></td>
+                    <td><button class="action-btn">Editar</button> <button class="action-btn">Reactivar</button> <button
+                        class="action-btn del">Borrar</button></td>
+                  </tr>
+                  <tr data-estado="Activo">
+                    <td style="font-weight:500">Seguro hogar</td>
+                    <td>280,00 €</td>
+                    <td class="hide-mobile">Anual</td>
+                    <td class="hide-mobile">1</td>
+                    <td><span class="badge badge-green">Activo</span></td>
+                    <td><button class="action-btn">Editar</button> <button class="action-btn">Pausar</button> <button
+                        class="action-btn del">Borrar</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ PRODUCTOS ═══════════════ -->
+        <div class="screen" id="screen-productos">
+          <div class="search-row">
+            <input class="search-input" type="text" placeholder="Buscar por nombre, marca o modelo...">
+            <select class="select" style="width:180px; flex-shrink:0;">
+              <option>Todas las categorías</option>
+              <option>Electrónica</option>
+              <option>Electrodomésticos</option>
+              <option>Vehículos</option>
+            </select>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-header-title">Mis productos</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th class="hide-mobile">Marca / Modelo</th>
+                    <th class="hide-mobile">F. compra</th>
+                    <th class="hide-mobile">Valor compra</th>
+                    <th>Pasaporte</th>
+                    <th>Garantía</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:500">MacBook Pro 14"</td>
+                    <td style="color:var(--text-secondary)">Apple / MBP M3 Pro</td>
+                    <td>12/01/2024</td>
+                    <td>2.499,00 €</td>
+                    <td><span class="badge badge-blue">QR-2024-001</span></td>
+                    <td><span class="badge badge-green">Vigente</span></td>
+                    <td>
+                      <button class="action-btn" onclick="showScreen('producto-detalle')">Ver detalle</button>
+                      <button class="action-btn">Editar</button>
+                      <button class="action-btn del">Borrar</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">iPhone 15 Pro</td>
+                    <td style="color:var(--text-secondary)">Apple / A3101</td>
+                    <td>20/09/2023</td>
+                    <td>1.229,00 €</td>
+                    <td><span class="badge badge-blue">QR-2023-001</span></td>
+                    <td><span class="badge badge-amber">Caduca pronto</span></td>
+                    <td>
+                      <button class="action-btn">Ver detalle</button>
+                      <button class="action-btn">Editar</button>
+                      <button class="action-btn del">Borrar</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span class="pag-info">Mostrando 1–2 de 2 registros</span>
+              <div class="pag-btns"><button class="pag-btn active">1</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ PRODUCTO DETALLE ═══════════════ -->
+        <div class="screen" id="screen-producto-detalle">
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:18px;">
+            <button class="btn" onclick="showScreen('productos')">← Volver</button>
+            <span style="font-size:15px; font-weight:500;">MacBook Pro 14"</span>
+            <span class="badge badge-blue" style="margin-left:4px">QR-2024-001</span>
+            <span class="badge badge-green">v2</span>
+          </div>
+          <div class="tab-row">
+            <div class="tab active" onclick="switchTab(this,'tab-info')">Información</div>
+            <div class="tab" onclick="switchTab(this,'tab-docs')">Documentos</div>
+            <div class="tab" onclick="switchTab(this,'tab-reparaciones')">Reparaciones</div>
+            <div class="tab" onclick="switchTab(this,'tab-garantia')">Garantía</div>
+            <div class="tab" onclick="switchTab(this,'tab-historial')">Historial propietarios</div>
+          </div>
+
+          <!-- Tab: Información -->
+          <div id="tab-info">
+            <div class="two-col">
+              <div class="card card-padded">
+                <div class="section-title" style="margin-bottom:12px">Datos del producto</div>
+                <div class="detail-row"><span class="detail-key">Marca</span><span class="detail-val">Apple</span></div>
+                <div class="detail-row"><span class="detail-key">Modelo</span><span class="detail-val">MacBook Pro 14"
+                    M3 Pro</span></div>
+                <div class="detail-row"><span class="detail-key">Número de serie</span><span class="detail-val"
+                    style="font-family:monospace; font-size:12px">C02ZK0ABMD6V</span></div>
+                <div class="detail-row"><span class="detail-key">Fecha de compra</span><span
+                    class="detail-val">12/01/2024</span></div>
+                <div class="detail-row"><span class="detail-key">Valor de compra</span><span class="detail-val">2.499,00
+                    €</span></div>
+                <div class="detail-row"><span class="detail-key">Estado actual</span><span class="detail-val"><span
+                      class="badge badge-green">Bueno</span></span></div>
+              </div>
+              <div class="card card-padded">
+                <div class="section-title" style="margin-bottom:12px">Pasaporte digital</div>
+                <div class="detail-row"><span class="detail-key">Código QR</span><span
+                    class="detail-val">QR-2024-001</span></div>
+                <div class="detail-row"><span class="detail-key">Hash verificación</span><span class="detail-val"
+                    style="font-family:monospace; font-size:11px">a3f8b2...c21e</span></div>
+                <div class="detail-row"><span class="detail-key">Versión</span><span class="detail-val">v2</span></div>
+                <div class="detail-row"><span class="detail-key">Transferible</span><span class="detail-val"><span
+                      class="badge badge-green">Sí</span></span></div>
+                <div class="detail-row"><span class="detail-key">Propietario actual</span><span
+                    class="detail-val">Santiago R.</span></div>
+                <div style="margin-top:16px">
+                  <button class="btn btn-primary" onclick="showModal('modal-transferencia')">Transferir
+                    pasaporte</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Documentos -->
+          <div id="tab-docs" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-header-title">Documentos adjuntos</span>
+                <button class="btn btn-primary">+ Subir documento</button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Tipo</th>
+                      <th>Fecha subida</th>
+                      <th>Hash integridad</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Manual usuario MBP</td>
+                      <td><span class="badge badge-gray">Manual de uso</span></td>
+                      <td>12/01/2024</td>
+                      <td style="font-family:monospace; font-size:11px; color:var(--text-tertiary)">a3f8b2...c21e</td>
+                      <td><button class="action-btn">Descargar</button> <button class="action-btn del">Borrar</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Foto estado inicial</td>
+                      <td><span class="badge badge-blue">Foto</span></td>
+                      <td>12/01/2024</td>
+                      <td style="font-family:monospace; font-size:11px; color:var(--text-tertiary)">b72a9d...3f1c</td>
+                      <td><button class="action-btn">Descargar</button> <button class="action-btn del">Borrar</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Reparaciones -->
+          <div id="tab-reparaciones" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-header-title">Reparaciones</span>
+                <button class="btn btn-primary" onclick="showModal('modal-reparacion')">+ Nueva reparación</button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Descripción</th>
+                      <th>Proveedor</th>
+                      <th>Mano de obra</th>
+                      <th>Piezas</th>
+                      <th>Total</th>
+                      <th>Movimiento</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>03/03/2025</td>
+                      <td>Cambio teclado</td>
+                      <td>iFixit Madrid</td>
+                      <td>25,00 €</td>
+                      <td>95,00 €</td>
+                      <td style="font-weight:500">120,00 €</td>
+                      <td><span class="badge badge-green">Vinculado</span></td>
+                      <td><button class="action-btn">Ver piezas</button> <button class="action-btn del">Borrar</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Garantía -->
+          <div id="tab-garantia" style="display:none">
+            <div class="card card-padded" style="max-width:480px">
+              <div class="section-title" style="margin-bottom:14px">Garantía activa</div>
+              <div class="detail-row"><span class="detail-key">Tipo</span><span class="detail-val">Comercial
+                  (Apple)</span></div>
+              <div class="detail-row"><span class="detail-key">Fecha inicio</span><span
+                  class="detail-val">12/01/2024</span></div>
+              <div class="detail-row"><span class="detail-key">Fecha fin</span><span
+                  class="detail-val">12/01/2026</span></div>
+              <div class="detail-row"><span class="detail-key">Días restantes</span><span class="detail-val"
+                  style="color:var(--ap-accent)">287 días</span></div>
+              <div class="detail-row"><span class="detail-key">Estado</span><span class="detail-val"><span
+                    class="badge badge-green">Vigente</span></span></div>
+              <div style="margin-top:16px; display:flex; gap:8px;">
+                <button class="btn">Editar garantía</button>
+                <button class="btn btn-danger">Eliminar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Historial propietarios -->
+          <div id="tab-historial" style="display:none">
+            <div class="card">
+              <div class="card-header"><span class="card-header-title">Historial de propietarios
+                  (TransferenciaPasaporte)</span></div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Propietario origen</th>
+                      <th>Propietario destino</th>
+                      <th>Fecha</th>
+                      <th>Precio venta</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="color:var(--text-tertiary)">—</td>
+                      <td style="font-weight:500">Santiago R.</td>
+                      <td>12/01/2024</td>
+                      <td>2.499,00 €</td>
+                      <td><span class="badge badge-green">Confirmado</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ GARANTÍAS ═══════════════ -->
+        <div class="screen" id="screen-garantias">
+          <div class="chip-row">
+            <div class="chip active">Todas</div>
+            <div class="chip">Vigentes</div>
+            <div class="chip">Por vencer (30 días)</div>
+            <div class="chip">Expiradas</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-header-title">Garantías registradas</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th class="hide-mobile">Tipo</th>
+                    <th class="hide-mobile">Inicio</th>
+                    <th>Fin</th>
+                    <th>Días restantes</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:500">MacBook Pro 14"</td>
+                    <td>Comercial</td>
+                    <td>12/01/2024</td>
+                    <td>12/01/2026</td>
+                    <td style="color:var(--ap-accent); font-weight:500">287</td>
+                    <td><span class="badge badge-green">Vigente</span></td>
+                    <td><button class="action-btn" onclick="showScreen('producto-detalle')">Ver producto</button>
+                      <button class="action-btn del">Borrar</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">iPhone 15 Pro</td>
+                    <td>Legal</td>
+                    <td>20/09/2023</td>
+                    <td>20/09/2025</td>
+                    <td style="color:var(--ap-warning); font-weight:500">18</td>
+                    <td><span class="badge badge-amber">Por vencer</span></td>
+                    <td><button class="action-btn">Ver producto</button> <button class="action-btn del">Borrar</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="screen" id="screen-libros">
+          <div id="alert-libro" class="alert alert-success alert-hidden">Libro creado correctamente.</div>
+          <div class="two-col" style="margin-bottom:18px">
+            <div class="card card-padded">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+                <div>
+                  <div style="font-size:15px; font-weight:500; color:var(--text-primary)">Personal</div>
+                  <div style="font-size:12px; color:var(--text-tertiary); margin-top:2px">PERSONAL · EUR · Activo</div>
+                </div>
+                <span class="badge badge-green">OWNER</span>
+              </div>
+              <div class="detail-row"><span class="detail-key">Tipo</span><span class="detail-val">Personal</span></div>
+              <div class="detail-row"><span class="detail-key">Moneda</span><span class="detail-val">EUR</span></div>
+              <div class="detail-row"><span class="detail-key">Miembros</span><span class="detail-val">1</span></div>
+              <div style="margin-top:14px; display:flex; gap:8px;">
+                <button class="btn" onclick="showModal('modal-miembro')">+ Invitar miembro</button>
+                <button class="btn">Editar</button>
+              </div>
+            </div>
+            <div class="card card-padded"
+              style="border: 2px dashed var(--border); background:var(--bg-secondary); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; cursor:pointer;"
+              onclick="showModal('modal-libro')">
+              <div style="font-size:24px; color:var(--text-tertiary)">＋</div>
+              <div style="font-size:13px; color:var(--text-secondary); font-weight:500">Crear nuevo libro</div>
+              <div style="font-size:12px; color:var(--text-tertiary); text-align:center">Familiar, empresa o proyecto
+                compartido</div>
+            </div>
+          </div>
+
+          <div class="section-title">Miembros del libro "Personal"</div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-header-title">MembresiaLibro</span>
+              <button class="btn btn-primary" onclick="showModal('modal-miembro')">+ Invitar miembro</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Fecha alta</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <div class="avatar">SR</div>Santiago R.
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                        data-cfemail="fb889a958f929a9c94bb9e969a9297d5989496">[email&#160;protected]</a></td>
+                    <td><span class="badge badge-blue">OWNER</span></td>
+                    <td><span class="badge badge-green">Activa</span></td>
+                    <td>12/01/2024</td>
+                    <td><span style="font-size:12px; color:var(--text-tertiary)">Tú</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ GASTOS COMPARTIDOS ═══════════════ -->
+        <div class="screen" id="screen-compartidos">
+          <div id="alert-compartido" class="alert alert-success alert-hidden">Gasto compartido registrado.</div>
+          <div class="search-row">
+            <input class="search-input" type="text" placeholder="Buscar por concepto...">
+            <select class="select" style="width:200px; flex-shrink:0;">
+              <option>Todos</option>
+              <option>Pendiente de cobro</option>
+              <option>Saldado</option>
+            </select>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-header-title">Gastos compartidos (ParticipacionMovimiento)</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Total</th>
+                    <th>Fecha</th>
+                    <th>Participantes</th>
+                    <th>Tu parte</th>
+                    <th>Deuda pendiente</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:500">Compra supermercado</td>
+                    <td>180,00 €</td>
+                    <td>15/03/2024</td>
+                    <td>
+                      <div style="display:flex;gap:4px;">
+                        <div class="avatar" style="width:24px;height:24px;font-size:10px;" title="Santiago (60%)">SR
+                        </div>
+                        <div class="avatar"
+                          style="width:24px;height:24px;font-size:10px;background:#E6F1FB;color:#0C447C;"
+                          title="Ana (40%)">AN</div>
+                      </div>
+                    </td>
+                    <td style="font-weight:500">108,00 € <span
+                        style="font-size:11px;color:var(--text-tertiary)">(60%)</span></td>
+                    <td><span class="badge badge-green">Saldado</span></td>
+                    <td><button class="action-btn">Ver detalle</button> <button class="action-btn del">Borrar</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">Cena cumpleaños</td>
+                    <td>240,00 €</td>
+                    <td>20/03/2024</td>
+                    <td>
+                      <div style="display:flex;gap:4px;">
+                        <div class="avatar" style="width:24px;height:24px;font-size:10px;" title="Santiago (50%)">SR
+                        </div>
+                        <div class="avatar"
+                          style="width:24px;height:24px;font-size:10px;background:#E6F1FB;color:#0C447C;"
+                          title="Ana (25%)">AN</div>
+                        <div class="avatar"
+                          style="width:24px;height:24px;font-size:10px;background:#FAEEDA;color:#854F0B;"
+                          title="Carlos (25%)">CA</div>
+                      </div>
+                    </td>
+                    <td style="font-weight:500">120,00 € <span
+                        style="font-size:11px;color:var(--text-tertiary)">(50%)</span></td>
+                    <td><span class="badge badge-amber">60 € pendientes</span></td>
+                    <td><button class="action-btn">Ver detalle</button> <button class="action-btn del">Borrar</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span class="pag-info">Mostrando 1–2 de 2 registros</span>
+              <div class="pag-btns"><button class="pag-btn active">1</button></div>
+            </div>
+          </div>
+
+          <div class="section-title">Resumen de deudas</div>
+          <div class="card card-padded">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <div>
+                <div style="font-size:12px; color:var(--text-tertiary); margin-bottom:8px;">Te deben</div>
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:var(--bg-secondary); border-radius:var(--radius-md); margin-bottom:6px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <div class="avatar" style="width:28px;height:28px;font-size:11px;background:#E6F1FB;color:#0C447C;">
+                      AN</div>
+                    <span style="font-size:13px;">Ana M.</span>
+                  </div>
+                  <span style="font-weight:500; color:var(--ap-accent)">+72,00 €</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px; color:var(--text-tertiary); margin-bottom:8px;">Debes tú</div>
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:var(--bg-secondary); border-radius:var(--radius-md); margin-bottom:6px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <div class="avatar" style="width:28px;height:28px;font-size:11px;background:#FAEEDA;color:#854F0B;">
+                      CA</div>
+                    <span style="font-size:13px;">Carlos B.</span>
+                  </div>
+                  <span style="font-weight:500; color:var(--ap-danger)">−60,00 €</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ GRUPOS DE PRODUCTOS ═══════════════ -->
+        <div class="screen" id="screen-grupos">
+          <div id="alert-grupo" class="alert alert-success alert-hidden">Grupo creado correctamente.</div>
+          <div class="card">
+            <div class="card-header"><span class="card-header-title">Grupos de productos (GrupoProductos)</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Miembros</th>
+                    <th>Productos</th>
+                    <th>Tu rol</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:500">Electrónica hogar</td>
+                    <td style="color:var(--text-secondary)">Dispositivos compartidos familia</td>
+                    <td>2</td>
+                    <td>3</td>
+                    <td><span class="badge badge-blue">OWNER</span></td>
+                    <td>
+                      <button class="action-btn" onclick="showScreen('grupo-detalle')">Ver detalle</button>
+                      <button class="action-btn">Editar</button>
+                      <button class="action-btn del">Borrar</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">Oficina</td>
+                    <td style="color:var(--text-secondary)">Equipamiento compartido trabajo</td>
+                    <td>4</td>
+                    <td>7</td>
+                    <td><span class="badge badge-gray">VIEWER</span></td>
+                    <td>
+                      <button class="action-btn">Ver detalle</button>
+                      <button class="action-btn del">Salir del grupo</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════ GRUPO DETALLE ═══════════════ -->
+        <div class="screen" id="screen-grupo-detalle">
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:18px;">
+            <button class="btn" onclick="showScreen('grupos')">← Volver</button>
+            <span style="font-size:15px; font-weight:500;">Electrónica hogar</span>
+            <span class="badge badge-blue">OWNER</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="section-title">Productos del grupo</div>
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-header-title">Productos asociados</span>
+                  <button class="btn btn-primary">+ Añadir producto</button>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Propietario</th>
+                        <th>Garantía</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="font-weight:500">MacBook Pro 14"</td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:6px;">
+                            <div class="avatar" style="width:22px;height:22px;font-size:10px;">SR</div>Santiago
+                          </div>
+                        </td>
+                        <td><span class="badge badge-green">Vigente</span></td>
+                        <td><button class="action-btn" onclick="showScreen('producto-detalle')">Ver</button> <button
+                            class="action-btn del">Quitar</button></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:500">iPad Pro 12.9"</td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:6px;">
+                            <div class="avatar"
+                              style="width:22px;height:22px;font-size:10px;background:#E6F1FB;color:#0C447C;">AN</div>
+                            Ana
+                          </div>
+                        </td>
+                        <td><span class="badge badge-amber">Caduca pronto</span></td>
+                        <td><button class="action-btn">Ver</button> <button class="action-btn del">Quitar</button></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight:500">Apple TV 4K</td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:6px;">
+                            <div class="avatar" style="width:22px;height:22px;font-size:10px;">SR</div>Santiago
+                          </div>
+                        </td>
+                        <td><span class="badge badge-red">Expirada</span></td>
+                        <td><button class="action-btn">Ver</button> <button class="action-btn del">Quitar</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="section-title">Miembros del grupo</div>
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-header-title">MembresiaGrupoProductos</span>
+                  <button class="btn btn-primary" onclick="showModal('modal-miembro-grupo')">+ Invitar</button>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Miembro</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:8px;">
+                            <div class="avatar">SR</div>Santiago R.
+                          </div>
+                        </td>
+                        <td><span class="badge badge-blue">OWNER</span></td>
+                        <td><span class="badge badge-green">Activo</span></td>
+                        <td><span style="font-size:12px; color:var(--text-tertiary)">Tú</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:8px;">
+                            <div class="avatar" style="background:#E6F1FB;color:#0C447C;">AN</div>Ana M.
+                          </div>
+                        </td>
+                        <td><span class="badge badge-gray">EDITOR</span></td>
+                        <td><span class="badge badge-green">Activo</span></td>
+                        <td><button class="action-btn">Cambiar rol</button> <button
+                            class="action-btn del">Expulsar</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="section-title" style="margin-top:4px">Relaciones entre productos</div>
+              <div class="card card-padded">
+                <div style="font-size:12px; color:var(--text-tertiary); margin-bottom:10px;">RelacionProducto
+                  (auto-referencia)</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div
+                    style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; background:var(--bg-secondary); border-radius:var(--radius-md); font-size:13px;">
+                    <span>MacBook Pro 14"</span>
+                    <span class="badge badge-gray">accesorio de</span>
+                    <span>iPad Pro 12.9"</span>
+                  </div>
+                  <div
+                    style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; background:var(--bg-secondary); border-radius:var(--radius-md); font-size:13px;">
+                    <span>Apple TV 4K</span>
+                    <span class="badge badge-gray">complementa</span>
+                    <span>iPad Pro 12.9"</span>
+                  </div>
+                </div>
+                <button class="btn" style="margin-top:10px; font-size:12px;">+ Añadir relación</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+
+    <!-- ═══════════════ MODALES ═══════════════ -->
+
+    <!-- Modal: Nuevo movimiento -->
+    <div id="modal-mov" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Nuevo movimiento financiero</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Concepto *</label><input type="text" placeholder="Ej: Compra MacBook Pro"
+              required></div>
+          <div class="form-group"><label>Importe (€) *</label><input type="number" step="0.01" placeholder="0.00"
+              min="0" required></div>
+          <div class="form-group"><label>Tipo *</label><select required>
+              <option value="">Seleccionar...</option>
+              <option>GASTO</option>
+              <option>INGRESO</option>
+            </select></div>
+          <div class="form-group"><label>Fecha *</label><input type="date" required></div>
+          <div class="form-group"><label>Categoría *</label>
+            <select required>
+              <option value="">Seleccionar...</option>
+              <option>Tecnología</option>
+              <option>Vivienda</option>
+              <option>Alimentación</option>
+              <option>Suscripciones</option>
+              <option>Ingresos</option>
+              <option>Transporte</option>
+              <option>Salud</option>
+            </select>
+          </div>
+          <div class="form-group full"><label>Notas (opcional)</label><textarea
+              placeholder="Descripción adicional..."></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-mov')">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveAndClose('modal-mov','alert-mov')">Guardar movimiento</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Nueva factura -->
+    <div id="modal-factura" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Nueva factura</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Número de factura *</label><input type="text" placeholder="FAC-2024-001"
+              required></div>
+          <div class="form-group"><label>Proveedor *</label><input type="text" placeholder="Nombre del proveedor"
+              required></div>
+          <div class="form-group"><label>Fecha *</label><input type="date" required></div>
+          <div class="form-group"><label>Importe total (€) *</label><input type="number" step="0.01" placeholder="0.00"
+              required></div>
+          <div class="form-group full"><label>Producto vinculado (opcional)</label>
+            <select>
+              <option value="">— Sin vincular —</option>
+              <option>MacBook Pro 14"</option>
+              <option>iPhone 15 Pro</option>
+            </select>
+          </div>
+          <div class="form-group full"><label>Movimiento financiero vinculado (opcional)</label>
+            <select>
+              <option value="">— Sin vincular —</option>
+              <option>Compra MacBook · 2.499 €</option>
+              <option>Reparación MacBook · 120 €</option>
+            </select>
+          </div>
+          <div class="form-group full"><label>Archivo PDF</label><input type="file" accept=".pdf"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-factura')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-factura')">Guardar factura</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Nuevo objetivo ahorro -->
+    <div id="modal-ahorro" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Nuevo objetivo de ahorro</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Nombre del objetivo *</label><input type="text"
+              placeholder="Ej: Vacaciones verano" required></div>
+          <div class="form-group"><label>Meta (€) *</label><input type="number" step="0.01" placeholder="1200.00"
+              required></div>
+          <div class="form-group"><label>Fecha límite (opcional)</label><input type="date"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-ahorro')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-ahorro')">Crear objetivo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Añadir aporte -->
+    <div id="modal-aporte" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Registrar aporte de ahorro</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Importe (€) *</label><input type="number" step="0.01" placeholder="200.00"
+              required></div>
+          <div class="form-group"><label>Fecha *</label><input type="date" required></div>
+          <div class="form-group full"><label>Notas (opcional)</label><input type="text"
+              placeholder="Descripción del aporte..."></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-aporte')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-aporte')">Guardar aporte</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Gasto recurrente -->
+    <div id="modal-recurrente" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Nuevo gasto recurrente</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Concepto *</label><input type="text" placeholder="Ej: Spotify" required>
+          </div>
+          <div class="form-group"><label>Importe (€) *</label><input type="number" step="0.01" placeholder="10.99"
+              required></div>
+          <div class="form-group"><label>Frecuencia *</label>
+            <select required>
+              <option>Mensual</option>
+              <option>Semanal</option>
+              <option>Trimestral</option>
+              <option>Anual</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Día de cobro</label><input type="number" min="1" max="31" placeholder="7">
+          </div>
+          <div class="form-group"><label>Categoría</label>
+            <select>
+              <option>Suscripciones</option>
+              <option>Vivienda</option>
+              <option>Seguros</option>
+              <option>Transporte</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Fecha inicio</label><input type="date"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-recurrente')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-recurrente')">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Nuevo producto -->
+    <div id="modal-producto" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Registrar nuevo producto</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Nombre del producto *</label><input type="text"
+              placeholder='Ej: MacBook Pro 14"' required></div>
+          <div class="form-group"><label>Marca *</label><input type="text" placeholder="Apple" required></div>
+          <div class="form-group"><label>Modelo *</label><input type="text" placeholder="MBP M3 Pro" required></div>
+          <div class="form-group"><label>Número de serie</label><input type="text" placeholder="C02ZK0..."></div>
+          <div class="form-group"><label>Categoría</label>
+            <select>
+              <option>Electrónica</option>
+              <option>Electrodomésticos</option>
+              <option>Vehículos</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Fecha de compra *</label><input type="date" required></div>
+          <div class="form-group"><label>Valor de compra (€)</label><input type="number" step="0.01"
+              placeholder="2499.00"></div>
+          <div class="form-group"><label>Estado</label>
+            <select>
+              <option>Nuevo</option>
+              <option>Bueno</option>
+              <option>Aceptable</option>
+              <option>Para reparar</option>
+            </select>
+          </div>
+          <div class="form-group full"><label>Factura vinculada (opcional)</label>
+            <select>
+              <option value="">— Sin vincular —</option>
+              <option>FAC-2024-001 · Apple Spain</option>
+            </select>
+          </div>
+        </div>
+        <div class="info-box">El pasaporte digital se generará automáticamente al crear el producto.</div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-producto')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-producto')">Crear producto + pasaporte</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Reparación -->
+    <div id="modal-reparacion" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Registrar reparación</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Descripción *</label><input type="text" placeholder="Ej: Cambio teclado"
+              required></div>
+          <div class="form-group"><label>Proveedor *</label><input type="text" placeholder="iFixit Madrid" required>
+          </div>
+          <div class="form-group"><label>Fecha *</label><input type="date" required></div>
+          <div class="form-group"><label>Mano de obra (€)</label><input type="number" step="0.01" placeholder="25.00">
+          </div>
+          <div style="grid-column:1/-1; font-size:12px; font-weight:500; color:var(--text-secondary); padding-top:4px;">
+            Piezas sustituidas</div>
+          <div class="form-group"><label>Nombre de la pieza</label><input type="text" placeholder="Teclado MBP M3">
+          </div>
+          <div class="form-group"><label>Coste pieza (€)</label><input type="number" step="0.01" placeholder="95.00">
+          </div>
+          <div class="form-group"><label>Unidades</label><input type="number" value="1" min="1"></div>
+          <div class="form-group full"><label>Vincular a movimiento financiero (opcional)</label>
+            <select>
+              <option value="">— Sin vincular —</option>
+              <option>Reparación MacBook · 120 €</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-reparacion')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-reparacion')">Guardar reparación</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Transferencia pasaporte -->
+    <div id="modal-transferencia" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Transferir pasaporte digital</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Email del nuevo propietario *</label><input type="email"
+              placeholder="carlos@email.com" required></div>
+          <div class="form-group"><label>Precio de venta (€)</label><input type="number" step="0.01"
+              placeholder="1100.00"></div>
+          <div class="form-group"><label>Fecha de transferencia *</label><input type="date" required></div>
+        </div>
+        <div class="info-box">
+          El nuevo propietario recibirá acceso a todos los documentos, reparaciones e historial del producto. La versión
+          del pasaporte se actualizará automáticamente.
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-transferencia')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-transferencia')">Confirmar transferencia</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Nuevo libro financiero -->
+    <div id="modal-libro" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Nuevo libro financiero</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Nombre del libro *</label><input type="text"
+              placeholder="Ej: Familiar, Empresa..." required></div>
+          <div class="form-group"><label>Tipo *</label>
+            <select required>
+              <option>PERSONAL</option>
+              <option>FAMILIAR</option>
+              <option>EMPRESA</option>
+              <option>PROYECTO</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Moneda *</label>
+            <select required>
+              <option>EUR</option>
+              <option>USD</option>
+              <option>GBP</option>
+            </select>
+          </div>
+          <div class="form-group full"><label>Descripción (opcional)</label><textarea
+              placeholder="Descripción del libro..."></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-libro')">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveAndClose('modal-libro','alert-libro')">Crear libro</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Invitar miembro al libro -->
+    <div id="modal-miembro" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Invitar miembro al libro</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Email del usuario *</label><input type="email"
+              placeholder="email@ejemplo.com" required></div>
+          <div class="form-group full"><label>Rol *</label>
+            <select required>
+              <option value="">Seleccionar rol...</option>
+              <option>EDITOR — puede crear y editar movimientos</option>
+              <option>VIEWER — solo puede consultar</option>
+            </select>
+          </div>
+        </div>
+        <div class="info-box">El usuario recibirá una invitación por email. Su estado será PENDIENTE hasta que acepte.
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-miembro')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-miembro')">Enviar invitación</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Nuevo gasto compartido -->
+    <div id="modal-compartido" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Nuevo gasto compartido</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Concepto *</label><input type="text" placeholder="Ej: Cena restaurante"
+              required></div>
+          <div class="form-group"><label>Importe total (€) *</label><input type="number" step="0.01" placeholder="0.00"
+              required></div>
+          <div class="form-group"><label>Fecha *</label><input type="date" required></div>
+          <div class="form-group"><label>Categoría</label>
+            <select>
+              <option>Alimentación</option>
+              <option>Ocio</option>
+              <option>Transporte</option>
+              <option>Vivienda</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px; margin-bottom:8px; font-size:12px; font-weight:500; color:var(--text-secondary);">
+          Participantes y porcentajes</div>
+        <div style="display:flex; flex-direction:column; gap:8px;" id="participantes-list">
+          <div
+            style="display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--bg-secondary); border-radius:var(--radius-md);">
+            <div class="avatar" style="flex-shrink:0">SR</div>
+            <span style="flex:1; font-size:13px;">Santiago R. <span
+                style="font-size:11px; color:var(--text-tertiary)">(tú · pagador)</span></span>
+            <input type="number" value="60" min="0" max="100" style="width:64px;" placeholder="%">
+            <span style="font-size:12px; color:var(--text-tertiary)">%</span>
+          </div>
+          <div
+            style="display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--bg-secondary); border-radius:var(--radius-md);">
+            <div class="avatar" style="flex-shrink:0; background:#E6F1FB; color:#0C447C;">AN</div>
+            <span style="flex:1; font-size:13px;">Ana M.</span>
+            <input type="number" value="40" min="0" max="100" style="width:64px;" placeholder="%">
+            <span style="font-size:12px; color:var(--text-tertiary)">%</span>
+            <button class="action-btn del" style="padding:3px 7px;">✕</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+          <button class="btn" style="font-size:12px;">+ Añadir participante</button>
+          <span id="pct-total" style="font-size:12px; color:var(--ap-accent); font-weight:500;">Total: 100%</span>
+        </div>
+        <div class="info-box" style="margin-top:12px;">validarParticipaciones() comprobará que la suma de porcentajes
+          sea exactamente 100%.</div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-compartido')">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveAndClose('modal-compartido','alert-compartido')">Guardar gasto
+            compartido</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Nuevo grupo de productos -->
+    <div id="modal-grupo" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Nuevo grupo de productos</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Nombre del grupo *</label><input type="text"
+              placeholder="Ej: Electrónica hogar" required></div>
+          <div class="form-group full"><label>Descripción (opcional)</label><textarea
+              placeholder="Para qué sirve este grupo..."></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-grupo')">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveAndClose('modal-grupo','alert-grupo')">Crear grupo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Invitar miembro a grupo -->
+    <div id="modal-miembro-grupo" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Invitar miembro al grupo</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Email del usuario *</label><input type="email"
+              placeholder="email@ejemplo.com" required></div>
+          <div class="form-group full"><label>Rol *</label>
+            <select required>
+              <option value="">Seleccionar rol...</option>
+              <option>OWNER — gestión completa del grupo</option>
+              <option>EDITOR — puede añadir y editar productos</option>
+              <option>VIEWER — solo consulta</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-miembro-grupo')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-miembro-grupo')">Enviar invitación</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA NAVEGACIÓN INFERIOR (móvil) -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item active" onclick="showScreen('dashboard')">
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <path d="M1 2h6v6H1V2zm8 0h6v3H9V2zm0 5h6v7H9V7zM1 10h6v4H1v-4z" />
+        </svg>
+        <span>Panel</span>
+      </button>
+      <button class="bottom-nav-item" onclick="showScreen('movimientos')">
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 1l3 5H5l3-5zm0 14l-3-5h6l-3 5zM1 7h14v2H1V7z" />
+        </svg>
+        <span>Gastos</span>
+      </button>
+      <button class="bottom-nav-item" onclick="showScreen('productos')">
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <path
+            d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2L13 6l-5 3-5-3 5-2.8zM2 7.4l5 2.9v3.3L2 10.7V7.4zm6 6.2V10l5-2.9v3.3l-5 2.9z" />
+        </svg>
+        <span>Productos</span>
+      </button>
+      <button class="bottom-nav-item" onclick="showScreen('ahorro')">
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm1 9.5H7v-5l-1.5 1V5l2.5-1.5V10.5z" />
+        </svg>
+        <span>Ahorro</span>
+      </button>
+      <button class="bottom-nav-item" onclick="toggleSidebar()">
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <path d="M2 5h16v2H2V5zm0 4h16v2H2V9zm0 4h16v2H2v-2z" transform="scale(0.8) translate(2,2)" />
+          <path d="M1 3h14v2H1V3zm0 4h14v2H1V7zm0 4h14v2H1v-2z" />
+        </svg>
+        <span>Más</span>
+      </button>
+    </nav>
+
+    <!-- Modal: Editar perfil -->
+    <div id="modal-perfil" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Editar perfil</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre</label><input type="text" value="Santiago"></div>
+          <div class="form-group"><label>Apellidos</label><input type="text" value="Redondo"></div>
+          <div class="form-group full"><label>Email</label><input type="email" value="santiago@email.com"></div>
+          <div class="form-group full"><label>Teléfono (opcional)</label><input type="tel"
+              placeholder="+34 600 000 000"></div>
+          <div class="form-group full">
+            <label>Estado de cuenta</label>
+            <select>
+              <option>ACTIVA</option>
+              <option>SUSPENDIDA</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-perfil')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-perfil')">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Cambiar contraseña -->
+    <div id="modal-password" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Cambiar contraseña</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Contraseña actual *</label><input type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group full"><label>Nueva contraseña *</label><input type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group full"><label>Repetir nueva contraseña *</label><input type="password"
+              placeholder="••••••••"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-password')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-password')">Cambiar contraseña</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Configurar libro -->
+    <div id="modal-libro-config" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Configurar libro "Personal"</div>
+        <div class="form-grid">
+          <div class="form-group full"><label>Nombre del libro</label><input type="text" value="Personal"></div>
+          <div class="form-group"><label>Tipo</label><select>
+              <option>PERSONAL</option>
+              <option>FAMILIAR</option>
+              <option>EMPRESA</option>
+              <option>PROYECTO</option>
+            </select></div>
+          <div class="form-group"><label>Moneda</label><select>
+              <option>EUR</option>
+              <option>USD</option>
+              <option>GBP</option>
+            </select></div>
+          <div class="form-group full"><label>Descripción</label><input type="text"
+              placeholder="Descripción opcional..."></div>
+        </div>
+        <div style="margin-top:16px; padding-top:14px; border-top:0.5px solid var(--border);">
+          <div style="font-size:12px; font-weight:500; color:var(--text-secondary); margin-bottom:10px;">Zona de peligro
+          </div>
+          <button class="btn btn-danger" style="font-size:12px;">Eliminar libro y todos sus datos</button>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-libro-config')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-libro-config')">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Notificaciones -->
+    <div id="modal-notificaciones" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Preferencias de notificaciones</div>
+        <div style="display:flex; flex-direction:column; gap:0;">
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <div>
+              <div style="font-weight:500; color:var(--text-primary);">Garantías próximas a vencer</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Avisa 30 días antes de que expire
+                — requiereNotificacion()</div>
+            </div>
+            <input type="checkbox" checked style="width:auto; accent-color:var(--ap-accent);">
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <div>
+              <div style="font-weight:500; color:var(--text-primary);">Gastos recurrentes pendientes</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Avisa antes del día de cobro —
+                GastoRecurrente</div>
+            </div>
+            <input type="checkbox" checked style="width:auto; accent-color:var(--ap-accent);">
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <div>
+              <div style="font-weight:500; color:var(--text-primary);">Progreso de objetivos de ahorro</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Notifica al alcanzar 50% y 90% —
+                ObjetivoAhorro</div>
+            </div>
+            <input type="checkbox" checked style="width:auto; accent-color:var(--ap-accent);">
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <div>
+              <div style="font-weight:500; color:var(--text-primary);">Transferencias de pasaporte recibidas</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Avisa cuando otro usuario
+                transfiere un producto</div>
+            </div>
+            <input type="checkbox" checked style="width:auto; accent-color:var(--ap-accent);">
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; font-size:13px;">
+            <div>
+              <div style="font-weight:500; color:var(--text-primary);">Deudas pendientes en gastos compartidos</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Recuerda deudas sin saldar —
+                ParticipacionMovimiento</div>
+            </div>
+            <input type="checkbox" style="width:auto; accent-color:var(--ap-accent);">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" onclick="closeModal('modal-notificaciones')">Cancelar</button>
+          <button class="btn btn-primary" onclick="closeModal('modal-notificaciones')">Guardar preferencias</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Gestionar categorías -->
+    <div id="modal-categorias" class="modal-overlay modal-hidden">
+      <div class="modal">
+        <div class="modal-title">Gestionar categorías</div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input type="text" placeholder="Nueva categoría..."
+              style="flex:1; padding:7px 12px; border-radius:var(--radius-md); border:0.5px solid var(--border); font-size:13px; font-family:inherit; outline:none;">
+            <button class="btn btn-primary" style="flex-shrink:0;">Añadir</button>
+          </div>
+        </div>
+        <div
+          style="display:flex; flex-direction:column; gap:0; border:0.5px solid var(--border); border-radius:var(--radius-md); overflow:hidden;">
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; border-bottom:0.5px solid var(--border); font-size:13px; background:var(--bg-secondary);">
+            <span style="font-size:11px; font-weight:500; color:var(--text-tertiary);">NOMBRE</span>
+            <span style="font-size:11px; font-weight:500; color:var(--text-tertiary);">ACCIONES</span>
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <span>Tecnología</span>
+            <div style="display:flex;gap:6px;"><button class="action-btn">Editar</button><button
+                class="action-btn del">Borrar</button></div>
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <span>Vivienda</span>
+            <div style="display:flex;gap:6px;"><button class="action-btn">Editar</button><button
+                class="action-btn del">Borrar</button></div>
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <span>Alimentación</span>
+            <div style="display:flex;gap:6px;"><button class="action-btn">Editar</button><button
+                class="action-btn del">Borrar</button></div>
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <span>Suscripciones</span>
+            <div style="display:flex;gap:6px;"><button class="action-btn">Editar</button><button
+                class="action-btn del">Borrar</button></div>
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; border-bottom:0.5px solid var(--border); font-size:13px;">
+            <span>Transporte</span>
+            <div style="display:flex;gap:6px;"><button class="action-btn">Editar</button><button
+                class="action-btn del">Borrar</button></div>
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; font-size:13px;">
+            <span>Ingresos</span>
+            <div style="display:flex;gap:6px;"><button class="action-btn">Editar</button><button
+                class="action-btn del">Borrar</button></div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="closeModal('modal-categorias')">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /shell -->
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script>
+    const movData = [
+      { fecha: '12/01/2024', concepto: 'Compra MacBook Pro', tipo: 'GASTO', cat: 'Tecnología', imp: -2499 },
+      { fecha: '12/01/2024', concepto: 'Nómina enero', tipo: 'INGRESO', cat: 'Ingresos', imp: 2100 },
+      { fecha: '01/02/2024', concepto: 'Alquiler febrero', tipo: 'GASTO', cat: 'Vivienda', imp: -850 },
+      { fecha: '07/02/2024', concepto: 'Spotify', tipo: 'GASTO', cat: 'Suscripciones', imp: -10.99 },
+      { fecha: '03/03/2024', concepto: 'Reparación MacBook', tipo: 'GASTO', cat: 'Tecnología', imp: -120 },
+      { fecha: '01/03/2024', concepto: 'Nómina marzo', tipo: 'INGRESO', cat: 'Ingresos', imp: 2100 },
+      { fecha: '15/03/2024', concepto: 'Supermercado', tipo: 'GASTO', cat: 'Alimentación', imp: -87.40 },
+      { fecha: '15/03/2024', concepto: 'Netflix', tipo: 'GASTO', cat: 'Suscripciones', imp: -17.99 },
+      { fecha: '20/03/2024', concepto: 'Gasolina', tipo: 'GASTO', cat: 'Transporte', imp: -65 },
+      { fecha: '25/03/2024', concepto: 'Venta MacBook', tipo: 'INGRESO', cat: 'Ingresos', imp: 1100 },
+      { fecha: '01/04/2024', concepto: 'Alquiler abril', tipo: 'GASTO', cat: 'Vivienda', imp: -850 },
+      { fecha: '01/04/2024', concepto: 'Nómina abril', tipo: 'INGRESO', cat: 'Ingresos', imp: 2100 },
+    ];
+    const PAGE_SIZE = 7;
+    let movFiltered = [...movData];
+    let movSort = { col: 'fecha', dir: 1 };
+    let movCurrentPage = 1;
+
+    function catBadge(cat) {
+      const map = {
+        'Tecnología': 'badge-amber', 'Ingresos': 'badge-green', 'Vivienda': 'badge-gray',
+        'Suscripciones': 'badge-blue', 'Alimentación': 'badge-gray', 'Transporte': 'badge-gray',
+        'Salud': 'badge-gray', 'Ocio': 'badge-gray'
+      };
+      return `<span class="badge ${map[cat] || 'badge-gray'}">${cat}</span>`;
+    }
+
+    function renderMovimientos() {
+      const tbody = document.getElementById('mov-tbody');
+      const start = (movCurrentPage - 1) * PAGE_SIZE;
+      const page = movFiltered.slice(start, start + PAGE_SIZE);
+      tbody.innerHTML = page.map(m => `
+    <tr>
+      <td>${m.fecha}</td>
+      <td>${m.concepto}</td>
+      <td class="hide-mobile"><span class="badge ${m.tipo === 'GASTO' ? 'badge-red' : 'badge-green'}">${m.tipo}</span></td>
+      <td class="hide-mobile">${catBadge(m.cat)}</td>
+      <td style="font-weight:500; color:${m.imp < 0 ? 'var(--ap-danger)' : 'var(--ap-accent)'}">
+        ${m.imp < 0 ? '−' : '+'}${Math.abs(m.imp).toFixed(2)} €
+      </td>
+      <td><button class="action-btn">Editar</button> <button class="action-btn del">Borrar</button></td>
+    </tr>`).join('');
+      const total = movFiltered.length;
+      const end = Math.min(start + PAGE_SIZE, total);
+      document.getElementById('mov-pag-info').textContent = `Mostrando ${start + 1}–${end} de ${total} registros`;
+      const totalPages = Math.ceil(total / PAGE_SIZE);
+      // rebuild pagination buttons dynamically
+      const pg1 = document.getElementById('mov-pg1');
+      const pg2 = document.getElementById('mov-pg2');
+      pg1.classList.toggle('active', movCurrentPage === 1);
+      if (totalPages > 1) { pg2.style.display = ''; pg2.classList.toggle('active', movCurrentPage === 2); }
+      else { pg2.style.display = 'none'; }
+    }
+
+    function filterMovimientos() {
+      const q = document.getElementById('mov-search').value.toLowerCase();
+      const cat = document.getElementById('mov-cat').value;
+      const tipo = document.getElementById('mov-tipo').value;
+      movFiltered = movData.filter(m =>
+        (!q || m.concepto.toLowerCase().includes(q)) &&
+        (!cat || m.cat === cat) &&
+        (!tipo || m.tipo === tipo)
+      );
+      movCurrentPage = 1;
+      renderMovimientos();
+    }
+
+    function sortMovimientos(col) {
+      if (movSort.col === col) movSort.dir *= -1; else { movSort.col = col; movSort.dir = 1; }
+      movFiltered.sort((a, b) => {
+        let va = col === 'imp' ? a.imp : a[col];
+        let vb = col === 'imp' ? b.imp : b[col];
+        return movSort.dir * (va > vb ? 1 : va < vb ? -1 : 0);
+      });
+      renderMovimientos();
+    }
+
+    function movPage(delta) {
+      const totalPages = Math.ceil(movFiltered.length / PAGE_SIZE);
+      movCurrentPage = Math.max(1, Math.min(totalPages, movCurrentPage + delta));
+      renderMovimientos();
+    }
+
+    renderMovimientos();
+
+    const screenTitles = {
+      dashboard: 'Panel general', movimientos: 'Movimientos financieros',
+      facturas: 'Facturas', ahorro: 'Objetivos de ahorro',
+      recurrentes: 'Gastos recurrentes',
+      libros: 'Libros financieros', compartidos: 'Gastos compartidos',
+      productos: 'Mis productos', garantias: 'Garantías',
+      grupos: 'Grupos de productos', 'grupo-detalle': 'Electrónica hogar · Detalle',
+      'producto-detalle': 'MacBook Pro 14" · Detalle'
+    };
+    const screenActions = {
+      dashboard: '<button class="btn btn-primary" onclick="showModal(\'modal-mov\')">+ Nuevo movimiento</button>',
+      movimientos: '<button class="btn btn-primary" onclick="showModal(\'modal-mov\')">+ Nuevo movimiento</button>',
+      facturas: '<button class="btn btn-primary" onclick="showModal(\'modal-factura\')">+ Nueva factura</button>',
+      ahorro: '<button class="btn btn-primary" onclick="showModal(\'modal-ahorro\')">+ Nuevo objetivo</button>',
+      recurrentes: '<button class="btn btn-primary" onclick="showModal(\'modal-recurrente\')">+ Nuevo gasto fijo</button>',
+      libros: '<button class="btn btn-primary" onclick="showModal(\'modal-libro\')">+ Nuevo libro</button>',
+      compartidos: '<button class="btn btn-primary" onclick="showModal(\'modal-compartido\')">+ Nuevo gasto compartido</button>',
+      productos: '<button class="btn btn-primary" onclick="showModal(\'modal-producto\')">+ Nuevo producto</button>',
+      garantias: '',
+      grupos: '<button class="btn btn-primary" onclick="showModal(\'modal-grupo\')">+ Nuevo grupo</button>',
+      'producto-detalle': '<button class="btn" onclick="showScreen(\'productos\')">← Volver a productos</button>',
+      'grupo-detalle': '<button class="btn" onclick="showScreen(\'grupos\')">← Volver a grupos</button>',
+    };
+
+    const bottomNavScreens = ['dashboard', 'movimientos', 'productos', 'ahorro', null];
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const s = document.getElementById('screen-' + id);
+      if (s) s.classList.add('active');
+      document.getElementById('topbar-title').textContent = screenTitles[id] || id;
+      document.getElementById('topbar-actions').innerHTML = screenActions[id] || '';
+      const navOrder = ['dashboard', 'movimientos', 'facturas', 'ahorro', 'recurrentes', 'libros', 'compartidos', 'productos', 'garantias', 'grupos'];
+      document.querySelectorAll('.nav-item').forEach((n, i) => n.classList.toggle('active', navOrder[i] === id));
+      // Sync bottom nav
+      document.querySelectorAll('.bottom-nav-item').forEach((btn, i) => {
+        btn.classList.toggle('active', bottomNavScreens[i] === id);
+      });
+      // Close sidebar on mobile after navigation
+      closeSidebar();
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      const isOpen = sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', !isOpen);
+      overlay.classList.toggle('open', !isOpen);
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (sidebar.classList.contains('open')) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function showModal(id) {
+      document.getElementById(id).classList.remove('modal-hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('modal-hidden');
+    }
+    function saveAndClose(modalId, alertId) {
+      closeModal(modalId);
+      if (alertId) {
+        const a = document.getElementById(alertId);
+        if (a) { a.classList.remove('alert-hidden'); setTimeout(() => a.classList.add('alert-hidden'), 3500); }
+      }
+    }
+
+    function switchTab(el, tabId) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      ['tab-info', 'tab-docs', 'tab-reparaciones', 'tab-garantia', 'tab-historial'].forEach(id => {
+        const t = document.getElementById(id);
+        if (t) t.style.display = 'none';
+      });
+      const target = document.getElementById(tabId);
+      if (target) target.style.display = 'block';
+    }
+
+    function filterChip(el, tbodyId, estado) {
+      document.querySelectorAll('.chip-row .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      const rows = document.querySelectorAll('#' + tbodyId + ' tr');
+      rows.forEach(r => {
+        r.style.display = (!estado || r.dataset.estado === estado) ? '' : 'none';
+      });
+    }
+
+    function toggleUserMenu() {
+      const menu = document.getElementById('user-menu');
+      const chevron = document.getElementById('user-chevron');
+      const isOpen = menu.style.display !== 'none';
+      menu.style.display = isOpen ? 'none' : 'block';
+      chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+    }
+
+    // Close user menu when clicking outside
+    document.addEventListener('click', e => {
+      const footer = document.querySelector('.sidebar-footer');
+      const menu = document.getElementById('user-menu');
+      if (menu && menu.style.display !== 'none' && !footer.contains(e.target)) {
+        menu.style.display = 'none';
+        document.getElementById('user-chevron').style.transform = '';
+      }
+    });
+
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) m.classList.add('modal-hidden'); });
+    });
+  </script>
+</body>
+
+</html>
